@@ -1,8 +1,14 @@
 [
+{"id": "valverde", "nombre": "Valverde", "corto": "Valverde", "vista": [0, 0, 330, 430, 560], "lugar": "Valverde, El Hierro"},
+{"id": "losllanos", "nombre": "Los Llanos de Aridane centro", "corto": "Los Llanos", "vista": [60, -120, -120, 430, 560], "lugar": "Los Llanos de Aridane, La Palma"},
+{"id": "santacruzpalma", "nombre": "Santa Cruz de La Palma centro", "corto": "S. C. de La Palma", "vista": [60, 20, 560, 400, 480], "lugar": "Santa Cruz de La Palma, La Palma"},
+{"id": "sansebastian", "nombre": "San Sebastián de La Gomera", "corto": "San Sebastián", "vista": [-60, 40, 160, 400, 760], "lugar": "San Sebastián de La Gomera, La Gomera"},
 {"id": "cristianos", "nombre": "Arona: Los Cristianos", "corto": "Los Cristianos", "vista": [-80, 190, -420, 460, 980], "lugar": "Arona, Tenerife"},
 {"id": "laguna", "nombre": "La Laguna centro", "corto": "La Laguna", "vista": [-30, 30, -190, 430, 560], "lugar": "San Cristóbal de La Laguna, Tenerife"},
 {"id": "cuesta", "nombre": "La Laguna: La Cuesta", "corto": "La Cuesta", "vista": [0, 0, -160, 430, 560], "lugar": "San Cristóbal de La Laguna, Tenerife"},
 {"id": "santacruz", "nombre": "Santa Cruz: Duggi y La Salle", "corto": "Santa Cruz", "vista": [60, 40, -120, 430, 600], "lugar": "Duggi y La Salle, Santa Cruz de Tenerife"},
+{"id": "meridiano", "nombre": "Santa Cruz: Meridiano y Cabo Llanos", "corto": "Meridiano", "vista": [-40, -60, 260, 430, 620], "lugar": "Meridiano y Cabo Llanos, Santa Cruz de Tenerife"},
 {"id": "vecindario", "nombre": "Santa Lucía: Vecindario", "corto": "Vecindario", "vista": [150, 40, -60, 430, 600], "lugar": "Santa Lucía de Tirajana, Gran Canaria"},
 {"id": "schamann", "nombre": "Las Palmas: Schamann", "corto": "Schamann", "vista": [-60, -60, -260, 430, 500], "lugar": "Las Palmas de Gran Canaria"},
+{"id": "puertorosario", "nombre": "Puerto del Rosario centro", "corto": "Puerto del Rosario", "vista": [180, 220, 420, 430, 900], "lugar": "Puerto del Rosario, Fuerteventura"},
 {"id": "arrecife", "nombre": "Arrecife centro", "corto": "Arrecife", "vista": [120, 160, -80, 430, 760], "lugar": "Arrecife, Lanzarote"}]

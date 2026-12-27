@@ -57,7 +57,10 @@ for f in F:
             else:PL.append(([xy(c) for c in g['coordinates']],4.2))
         elif h in('footway','steps') and p.get('footway')!='crossing' and p.get('surface') not in('ground','dirt','grass'):PL.append(([xy(c) for c in g['coordinates']],1.1))
 pea=((np.array(I)>0)|raya(PL)|(PPEA if not HAY else False))&~cal&(de>0)&~mar
-foto=np.asarray(Image.open(G+'foto25.png').convert('RGB'));f5=np.asarray(Image.fromarray(foto).resize((N,N),Image.BOX)).astype(np.float32);lu=f5@np.array([.3,.59,.11],np.float32)
+foto=np.asarray(Image.open(G+'foto25.png').convert('RGB'));
+# en Puerto del Rosario el vuelo trae los tonos oscuros verdosos: se lleva el asfalto a gris neutro sin tocar los claros
+if z=='puertorosario':foto=np.stack([np.clip(np.arange(256)*k+b,0,255).round().astype(np.uint8)[foto[...,i]] for i,(k,b) in enumerate(((.86,23.8),(1.16,-28.),(1.05,-9.)))],-1)
+f5=np.asarray(Image.fromarray(foto).resize((N,N),Image.BOX)).astype(np.float32);lu=f5@np.array([.3,.59,.11],np.float32)
 verde=nd.uniform_filter(((f5[...,1]>f5[...,0]*1.05)&(f5[...,1]>f5[...,2]*1.04)&(lu>42)).astype(np.float32),5)>.5
 HC=up(hc,2)>0
 dc=nd.distance_transform_edt(~(cal&(raya([(v[4],v[3]) for v in V if v[0]!='service']) if HAY else cal)))*q;ace=(~cal)&(~pea)&(dc<3.4)&(de>0)&~mar&~(verde&~HC);ace=nd.binary_opening(ace,iterations=1)

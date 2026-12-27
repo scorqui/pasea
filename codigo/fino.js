@@ -42,7 +42,7 @@ export function marcasViales(M,altura){
 
 // ---------- fachadas verosímiles
 // Estilo por año, altura y uso del Catastro: 0 tradicional, 1 de 1945 a 1979, 2 desde 1980, 3 oficinas y equipamientos.
-export const estilo=e=>{const a=e[3]||1965;return a<1945&&e[1]<11?0:'oespa'.includes(e[9])&&a>=1945&&e[1]>5.5?3:a<1980?1:2};
+export const estilo=e=>{if(e.fa)return(e[3]||1965)<1980?1:2;const a=e[3]||1965;return a<1945&&e[1]<11?0:'oespa'.includes(e[9])&&a>=1945&&e[1]>5.5?3:a<1980?1:2};
 const PARED=[
   ['#f1eadb','#ece0c4','#e6c68e','#d6a878','#c48a72','#a96a58','#e3b9a0','#f4f1e9','#c7cfb6','#a9b7b9','#e8d3a4','#efe6d6'],
   ['#ece6da','#e2d6c0','#d9c7a8','#f0ede6','#cfc7b8','#dcb99a','#d3cdbf','#e9dcc3','#c5b9a5','#e6e2d8'],
@@ -50,13 +50,18 @@ const PARED=[
   ['#e4e1da','#d2cec5','#c9c3b6','#ece9e2','#b9b4aa','#d8ccb8']];
 let BLANCO=0;export const blancura=v=>{BLANCO=v}; // parte de fachadas encaladas: en Lanzarote predomina el blanco
 const CAL=['#f4f1ea','#efece4','#f6f4ef','#e9e6de'];
-export const colorPared=(e,k)=>{const P=az(k+9)<BLANCO?CAL:PARED[estilo(e)];return new T.Color(P[az(k+3)*P.length|0]).multiplyScalar(.9+.12*az(k))};
+export const colorPared=(e,k)=>{if(e.fa){const c=new T.Color(e.fa.c),l=c.r*.3+c.g*.59+c.b*.11;/* el color leído en la foto ya lleva su sombra: los oscuros se aclaran para no ensombrecerlos dos veces */if(l<.19)c.lerp(new T.Color(l,l,l),.45).multiplyScalar(.19/l);return c}const P=az(k+9)<BLANCO?CAL:PARED[estilo(e)];return new T.Color(P[az(k+3)*P.length|0]).multiplyScalar(.9+.12*az(k))};
 // Azoteas: los puntos medidos se llevan al nivel llano dominante más cercano, para que no salgan onduladas. Las cubiertas inclinadas antiguas se dejan como están.
-export function azoteas(ps,B){for(const e of B){if(estilo(e)===0&&e[1]<9)continue;const o=e[10],n=e[11];if(n<6)continue;const h=new Map();for(let i=o;i<o+n;i++){const k=Math.round(ps[i*3+1]/.4);h.set(k,(h.get(k)||0)+1)}
+export function azoteas(ps,B){for(const e of B){const o=e[10],n=e[11];if(n<6)continue;
+  // casa antigua: conserva sus aguas, pero sin puntos que en realidad son de la torre de al lado
+  if(estilo(e)===0&&e[1]<9){const Y=Array.from({length:n},(_,i)=>ps[(o+i)*3+1]).sort((a,b)=>a-b),q=Y[n*.4|0],t=q+2.8;for(let i=o;i<o+n;i++)if(ps[i*3+1]>t)ps[i*3+1]=q+.6;continue}
+  const h=new Map();for(let i=o;i<o+n;i++){const k=Math.round(ps[i*3+1]/.4);h.set(k,(h.get(k)||0)+1)}
   const N=[];for(const[k,c]of[...h].map(([k,c])=>[k,c+(h.get(k-1)||0)*.5+(h.get(k+1)||0)*.5]).sort((a,b)=>b[1]-a[1])){if(c<Math.max(3,n*.07))break;if(N.every(q=>Math.abs(q-k)>3))N.push(k);if(N.length>4)break}
   const M=N.map(k=>{let s=0,c=0;for(let i=o;i<o+n;i++){const y=ps[i*3+1];if(Math.abs(y-k*.4)<.45){s+=y;c++}}return c?s/c:k*.4});if(!M.length)continue;
-  for(let i=o;i<o+n;i++){let b=M[0];for(const q of M)if(Math.abs(ps[i*3+1]-q)<Math.abs(ps[i*3+1]-b))b=q;if(Math.abs(ps[i*3+1]-b)<1.7)ps[i*3+1]=b}}}
-export function medidas(e,k){const s=estilo(e),H=Math.max(2.6,e[1]),fl=[3.9,2.95,2.95,3.5][s],gf=Math.min(H,[4.1,3.5,3.4,4][s]),n=H-gf<1.7?1:1+Math.max(1,Math.round((H-gf)/fl));return{s,H,n,gf:n>1?gf:H,fh:n>1?(H-gf)/(n-1):fl,bw:[2.9,3.1,3.3,2.7][s]}}
+  for(let i=o;i<o+n;i++){let b=M[0];for(const q of M)if(Math.abs(ps[i*3+1]-q)<Math.abs(ps[i*3+1]-b))b=q;if(e[7]<2500||e[9]==='v'||Math.abs(ps[i*3+1]-b)<1.7)ps[i*3+1]=b}}}
+export function medidas(e,k){const s=estilo(e),H=Math.max(2.6,e[1]),fl=[3.9,2.95,2.95,3.5][s],gf=Math.min(H,[4.1,3.5,3.4,4][s]),p=(e.fa&&e.fa.v)||e.pl||0;let n=H-gf<1.7?1:1+Math.max(1,Math.round((H-gf)/fl));
+  // manda el número de plantas del Catastro (o de la foto) si da una altura de planta posible
+  if(p>1&&H/p>=2.45&&H/p<=4.7)n=p;else if(p===1&&H<=5.2)n=1;const g2=n===p&&p>1?Math.min(gf,H-(p-1)*2.5,H/p*1.18):gf;return{s,H,n,gf:n>1?g2:H,fh:n>1?(H-g2)/(n-1):fl,bw:[2.9,3.1,3.3,2.7][s]}}
 // Agrupa los tramos de un anillo en fachadas rectas y reparte huecos enteros en cada una
 export function tramos(P,bw){const n=P.length,L=[],A=[];for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];L.push(Math.hypot(b[0]-a[0],b[1]-a[1]));A.push(Math.atan2(b[1]-a[1],b[0]-a[0]))}
   const gira=i=>{let d=A[i]-A[(i+n-1)%n];d=Math.abs(Math.atan2(Math.sin(d),Math.cos(d)));return L[i]>.05&&d>.2};let i0=0;while(i0<n&&!gira(i0))i0++;i0%=n;
@@ -72,7 +77,7 @@ export const MURO_F=[`varying vec4 vM,vB,vC;varying vec3 vNw;
   {float st=floor(vC.x+.5),sem=floor(vC.y*251.+.5)/251.,gf=vC.z,fh=vC.w,y=vM.y,bw=vB.z,cc=floor(vB.w+.5),calle=mod(cc,2.),n=vB.y,bal=mod(floor(cc/2.),4.),com0=step(7.5,cc);vec2 w=vec2(max(fwidth(vM.x),.0005),max(fwidth(y),.0005))*.6;
    float an=clamp(1.-w.x*1.3,0.,1.);float baja=step(y,gf),k=baja>.5?0.:1.+floor((y-gf)/fh),yl=baja>.5?y:mod(y-gf,fh),fhh=baja>.5?gf:fh;
    float bi=floor(vB.x),x=(fract(vB.x)-.5)*bw,r1=h2(vec2(bi+sem*91.,k+3.)),r2=h2(vec2(bi+sem*37.,17.)),r3=h2(vec2(sem*53.,k*0.+5.)),r4=h2(vec2(sem*71.,9.));
-   vec3 pared=diffuseColor.rgb;
+   vec3 pared=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,.68);
    // enfoscado, chorreones y humedad junto al suelo
    pared*=.95+.08*vn(vM.xy*vec2(1.3,.5)+sem*40.)+.05*vn(vM.xy*7.)*an;pared*=1.-.1*smoothstep(.5,.9,vn(vec2(vM.x*2.7+sem*9.,y*.18)))*smoothstep(0.,2.,vM.w-y);
    vec3 mad=r4<.4?vec3(.03,.07,.042):r4<.75?vec3(.16,.075,.035):r4<.9?vec3(.15,.035,.028):vec3(.62,.6,.55);
@@ -132,6 +137,21 @@ export function balcones(L){
     o.castShadow=o.receiveShadow=true;o.frustumCulled=false;gr.add(o)}
   gr.name='balcones';return gr}
 
+// ---------- muros y setos de jardín, medidos en la superficie LiDAR de 0,5 m: [x1,y1,x2,y2,alto,verde,edificio]
+export function muros(L,altura,B){
+  const gr=new T.Group(),n=L.length,m=new T.Matrix4(),q=new T.Quaternion(),Y=new T.Vector3(0,1,0);if(!n)return gr;
+  const mu=new T.InstancedMesh(new T.BoxGeometry(1,1,1).translate(0,.5,0),new T.MeshLambertMaterial({color:0xffffff}),n),al=new T.InstancedMesh(new T.BoxGeometry(1,1,1).translate(0,.5,0),new T.MeshLambertMaterial({color:0xffffff}),n),S=[],V=[];
+  L.forEach((w,i)=>{const[x0,y0,x1,y1,h,g,e]=w,l=Math.hypot(x1-x0,y1-y0)+.12,a=Math.atan2(y1-y0,x1-x0),x=(x0+x1)/2,y=(y0+y1)/2,z=Math.min(altura(x0,y0),altura(x1,y1),altura(x,y)),z1=Math.max(altura(x0,y0),altura(x1,y1),altura(x,y)),r=az(e+5);
+    // muro de obra hasta 1,1 m y, encima, seto si la foto es verde o verja si no
+    const mh=(g?Math.min(h*.55,.9):h<1.35?h:r<.45?h:1.05)+(z1-z);q.setFromAxisAngle(Y,a);m.compose(new T.Vector3(x,z-.3,-y),q,new T.Vector3(l,mh+.3,.2));mu.setMatrixAt(i,m);
+    const c=e>=0?colorPared(B[e],e).lerp(new T.Color(r<.3?'#8d8375':'#e9e5dc'),r<.3?.8:.45):new T.Color('#cfc9bd');mu.setColorAt(i,c);m.compose(new T.Vector3(x,z+mh,-y),q,new T.Vector3(l,.07,.28));al.setMatrixAt(i,m);al.setColorAt(i,c.clone().multiplyScalar(.82));
+    if(g)S.push([x,y,z+mh-.15,l,Math.max(.6,h+z1-z-mh+.25),a,i]);else if(mh<h+(z1-z)-.3)V.push([x,y,z+mh,l,h+z1-z-mh,a])});
+  if(S.length){const o=new T.InstancedMesh(copaHojas(),abre(hojaTex()),S.length*2),nu=new T.InstancedMesh(new T.BoxGeometry(1,1,1).translate(0,.5,0),new T.MeshLambertMaterial({color:'#2f3f22'}),S.length),k=new T.Color();
+    S.forEach(([x,y,z,l,h,a,i],j)=>{q.setFromAxisAngle(Y,a);m.compose(new T.Vector3(x,z,-y),q,new T.Vector3(l,h*.86,.5));nu.setMatrixAt(j,m);for(const s of[0,1]){const u=(s-.5)*l*.5;m.compose(new T.Vector3(x+Math.cos(a)*u,z+h*.48,-y-Math.sin(a)*u),q,new T.Vector3(l*.36,h*.62,.62));o.setMatrixAt(j*2+s,m);o.setColorAt(j*2+s,k.set('#5d7a3c').multiplyScalar(.9+.5*az(i+s)))}});o.castShadow=o.receiveShadow=true;o.frustumCulled=nu.frustumCulled=false;gr.add(o,nu)}
+  if(V.length){const b=[];for(let i=0;i<24;i++){const g=new T.BoxGeometry(.006,1,.02);g.translate(-.49+i*.98/23,.5,0);b.push(g)}for(const y of[.06,.95]){const g=new T.BoxGeometry(1,.035,.035);g.translate(0,y,0);b.push(g)}
+    const o=new T.InstancedMesh(mergeGeometries(b),new T.MeshLambertMaterial({color:'#33373a'}),V.length);V.forEach(([x,y,z,l,h,a],j)=>{q.setFromAxisAngle(Y,a);m.compose(new T.Vector3(x,z,-y),q,new T.Vector3(l,h,1));o.setMatrixAt(j,m)});o.castShadow=true;o.frustumCulled=false;gr.add(o)}
+  for(const o of[mu,al]){o.castShadow=o.receiveShadow=true;o.frustumCulled=false;gr.add(o)}gr.name='muros';return gr}
+
 // ---------- árboles
 function lienzo(n,f){const c=document.createElement('canvas');c.width=c.height=n;f(c.getContext('2d'),n);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t}
 const hojaTex=()=>lienzo(256,(g,n)=>{for(let i=0;i<330;i++){const a=az(i)*6.28,r=Math.sqrt(az(i+400))*n*.44,x=n/2+Math.cos(a)*r,y=n/2+Math.sin(a)*r,l=n*(.026+.026*az(i+900)),b=az(i+77)*6.28,v=150+105*az(i+55)|0;g.fillStyle=`rgb(${v},${v},${v})`;g.beginPath();g.ellipse(x,y,l,l*.42,b,0,7);g.fill()}});
@@ -155,7 +175,7 @@ export function arbolesFinos(A,altura){
   // color de la copa en la foto; en las que no se lee, un verde medio
   const tono=(a,i,g)=>{const c=a[5]||[76,87,70];k.setRGB(Math.min(150,c[0]*.98)/255,Math.min(155,c[1]*1.08)/255,Math.min(125,c[2]*.82)/255,T.SRGBColorSpace);return k.clone().multiplyScalar(g*(.9+.25*az(i)))};
   const F=A.filter(a=>!a[4]),P=A.filter(a=>a[4]===1),R=A.filter(a=>a[4]===2),tr=new T.CylinderGeometry(.55,1,1,7);tr.translate(0,.5,0);
-  const cr=a=>Math.min(a[2]*.45,Math.max(a[3]*.78,a[2]*.3)),nu=new T.IcosahedronGeometry(.72,1);
+  const cr=a=>{const c=Math.min(a[2]*.45,Math.max(a[3]*.78,a[2]*.3));return a[2]>4?Math.min(c,(a[2]-Math.min(2.3,a[2]*.42))/2):c},nu=new T.IcosahedronGeometry(.72,1);
   inst(copaHojas(),abre(ht),F,(a,i)=>{const c=cr(a),z=altura(a[0],a[1]);return[V(a[0],z+a[2]-c,-a[1]),V(a[3]*1.04,c*1.05,a[3]*1.04),tono(a,i,1.9)]});
   inst(nu,new T.MeshLambertMaterial({toneMapped:false}),F,(a,i)=>{const c=cr(a),z=altura(a[0],a[1]);return[V(a[0],z+a[2]-c,-a[1]),V(a[3],c,a[3]),tono(a,i,.62)]});
   inst(tr,new T.MeshLambertMaterial({color:'#5f5142'}),F,a=>{const w=.07+.018*a[2];return[V(a[0],altura(a[0],a[1])-.2,-a[1]),V(w,Math.max(.4,a[2]-cr(a)*1.3+.2),w)]});

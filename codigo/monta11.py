@@ -8,7 +8,7 @@ def pag(zonas,suelta='',port=''):
     # la portada va detrás de los datos que lee y antes de la aplicación
     return h.replace('<script type="module">',port+'<script type="module">',1)
 os.makedirs(O+'/sitio',exist_ok=True);os.makedirs(O+'/descarga',exist_ok=True)
-open(O+'/sitio/index.html','w').write(pag(Zm,'','<script>window.__sitio=1</script>'+C.replace('__AYUDA__','Al elegir una zona se cargan unos 23 MB.')))
+open(O+'/sitio/index.html','w').write(pag(Zm,'','<script>window.__sitio=1</script>'+C.replace('__AYUDA__','Al elegir una zona se cargan unos 20 MB.')))
 meta=P[P.index('<meta name="claude:search"'):];meta=meta[:meta.index('>')+1]
 open(O+'/descarga/index.html','w').write('<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pasea tu clima: índice de zonas</title>'+meta+'<style>html,body{margin:0;height:100%}[hidden]{display:none!important}</style></head><body><script type="application/json" id="zonas">'+json.dumps(Zm,ensure_ascii=False)+'</script><script type="application/json" id="resumen">'+R+'</script>'+C.replace('__AYUDA__','Cada zona es un archivo de esta misma carpeta y también se puede abrir o enviar suelta.')+'</body></html>')
 fin='</body></html>'

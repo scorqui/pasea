@@ -1,0 +1,66 @@
+# Pasea tu clima, versión 12: trece zonas de siete islas (27-12-2026)
+
+Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 12: grupo PENSARes (ULL).
+Las versiones 10.2 y 11 se conservan aparte, completas.
+
+## Cómo se abre
+Descomprime la carpeta y abre `index.html` con doble clic. No usa internet, salvo el botón que abre Google Street View en otra pestaña.
+Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra tienen que estar en la misma carpeta y con estos nombres.
+
+| Zona | Archivo | Palmeras reconocidas | Muros de jardín, km |
+|---|---|---|---|
+| Valverde | `valverde.html` | 70 | 1,4 |
+| Los Llanos de Aridane | `losllanos.html` | 79 | 3,6 |
+| Santa Cruz de La Palma | `santacruzpalma.html` | 154 | 3,3 |
+| San Sebastián de La Gomera | `sansebastian.html` | 196 | 2,3 |
+| Los Cristianos | `cristianos.html` | 389 | 2,0 |
+| La Laguna | `laguna.html` | 330 | 4,1 |
+| La Cuesta | `cuesta.html` | 207 | 9,1 |
+| Santa Cruz, Duggi y La Salle | `santacruz.html` | 303 | 6,1 |
+| Santa Cruz, Meridiano y Cabo Llanos | `meridiano.html` | 304 | 2,3 |
+| Vecindario | `vecindario.html` | 170 | 5,6 |
+| Schamann | `schamann.html` | 304 | 6,6 |
+| Puerto del Rosario | `puertorosario.html` | 187 | 10,6 |
+| Arrecife | `arrecife.html` | 277 | 8,8 |
+
+Las palmeras son mínimos: puede faltar alguna.
+
+## Qué cambia respecto a la 11
+- Seis zonas nuevas: Puerto del Rosario, Los Llanos, Santa Cruz de La Palma, San Sebastián de La Gomera, Valverde y Meridiano.
+- «Pasear aquí» empieza en el punto marcado. Si se marca un edificio o el mar, empieza en la calle más cercana.
+- Número de plantas de cada edificio según el Catastro, cuando da una altura de planta posible.
+- Muros, verjas y setos delante de las casas, medidos en la superficie LiDAR de 0,5 m. Alguno puede ser un coche aparcado.
+- Calle Juan de Miranda (Santa Cruz): color, plantas, balcones y muros de 18 edificios leídos en las fotos de fachada del Catastro, casi todas de julio de 2015. Las fotos no se incluyen ni se pueden redistribuir. Los colores muy oscuros se han aclarado algo, porque la foto ya lleva su sombra.
+- Botón «Ver la calle real en Street View»: solo enlaza. No se ha copiado ni calcado nada de Google.
+- Ortofoto en WebP, algo más suave, para que cada zona pese entre 16 y 25 MB.
+
+## Qué es real
+- Suelo: ortofoto urbana de GRAFCAN a 25 cm, con las sombras de las calles aclaradas. «Acceso libre. Prohibido el uso comercial y la descarga masiva de información.»
+- Edificios, alturas, año, uso y plantas: Dirección General del Catastro, transformados.
+- Posición y altura de los árboles: modelos LiDAR.
+- Pasos de peatones, stops, carriles y locales: © colaboradores de OpenStreetMap (ODbL).
+
+## Qué es verosímil, no real
+- Ventanas, puertas, balcones y colores de fachada en todas las calles salvo Juan de Miranda. En Juan de Miranda, la posición exacta de ventanas y balcones también es aproximada.
+- La forma de los árboles que no son palmeras ni dragos.
+- Los tejados de teja salen casi planos.
+- De cerca, la textura de asfalto, losas y bordillos.
+
+## Clima
+Seis zonas tienen un clima menos seguro, porque su estación está lejos, a otra altitud o le faltan datos; cada una lo explica en su apartado de método. De las nuevas:
+- Puerto del Rosario: C249I, aeropuerto, a 6,2 km.
+- Los Llanos: C117Z, Tijarafe, a 733 m, unos 390 m más alta que la zona. Es probable que Los Llanos sea más cálido.
+- San Sebastián: C329Z. Valverde: C928I, desde el 19-6-2020. Meridiano: C449C.
+- Santa Cruz de La Palma: C139E, aeropuerto, ventoso y quizá con noches más cálidas.
+
+Sin validar con medidas a pie de calle.
+
+## Cálculos
+No cambian. En las siete zonas anteriores, los mapas de calor son idénticos a los de la 10.2.
+
+## Comprobado
+- El paseo empieza a 0,00 m del punto marcado en seis puntos de cada una de diez zonas (no en Los Cristianos, Schamann ni Vecindario, que usan el mismo código).
+- Índice, orden, enlaces, selector y vista de móvil. Probada solo en Chrome. No se ha medido la fluidez en un equipo real.
+
+## Rehacer
+`codigo/`: por zona, `prep.sh` (datos), `calle_zona.py` (plantas, muros y fachadas), `todo_zona.sh` (suelo, pasos, árboles, imagen y paquete); `palm_cand.py` y `palm_clas.py` para las palmeras; `monta11.sh` monta el índice y los HTML. `calle_zona.py` necesita la tabla de plantas del Catastro, que está en el corpus y no se incluye aquí.
