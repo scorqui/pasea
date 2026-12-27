@@ -21,4 +21,11 @@ for r in csv.DictReader(open('/root/w/plantas/fichas_miranda.csv'),delimiter=';'
         if j:f['b']=0;f.pop('h',None);continue
         P_=r['huecos'].split('/');n=max(map(len,P_));f['h']=[rell(p,n) for p in P_]
         x=V[0,e[10]:e[10]+e[11]].mean();y=V[1,e[10]:e[10]+e[11]].mean();f['d']=3.142 if x>3.6+(y-47)*.05 else 0;n_+=1;print(r['ref'],k,round(x),round(y),f['h'],f['d'],'alto',e[1],'plantas',v)
+# v13.1: lo que solo cuentan las observaciones de cada ficha y la comparación con las fotos
+EX={'6394022CS7469S':dict(h0='AAA'),'6394023CS7469S':dict(bp='#C99F82'),'6394025CS7469S':dict(bc=1,h2='WWWWW'),'6394027CS7469S':dict(bq=1),'6294235CS7469S':dict(bq=1),'6294239CS7469S':dict(bp='#F3F2F2'),'6294238CS7469S':dict(bp='#F3F2F2'),'6294236CS7469S':dict(re='balaustrada')}
+for f in F.values():
+    if f.get('h'):
+        for q,v in EX.get(f['r'],{}).items():
+            if q[0]=='h' and q[1:].isdigit():f['h'][int(q[1:])]=v
+            else:f[q]=v
 json.dump(J,open(GG,'w'),separators=(',',':'));print(n_)

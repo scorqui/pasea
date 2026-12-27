@@ -1,7 +1,7 @@
-# Pasea tu clima, versión 13: trece zonas de siete islas (27-12-2026)
+# Pasea tu clima, versión 13.1: trece zonas de siete islas (27-12-2026)
 
-Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 13: grupo PENSARes (ULL).
-Las versiones 10.2, 11 y 12 se conservan aparte, completas.
+Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 13.1: grupo PENSARes (ULL).
+Las versiones 10.2, 11, 12 y 13 se conservan aparte, completas.
 
 ## Cómo se abre
 Descomprime la carpeta y abre `index.html` con doble clic. No usa internet, salvo el botón que abre Google Street View en otra pestaña.
@@ -25,7 +25,12 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 
 Las palmeras son mínimos: puede faltar alguna.
 
-## Qué cambia respecto a la 12
+## Qué cambia respecto a la 13
+- Santa Cruz (Duggi y La Salle): cada árbol se dibuja donde la ortofoto enseña su copa y con ese tamaño. De los 6.129 dibujados antes, 403 no tienen copa visible en ella y ya no se dibujan (algún árbol sin hojas o en sombra puede faltar). El cálculo de sombra y de calor sigue usando los árboles medidos por el LiDAR, así que en esos puntos el mapa puede marcar sombra donde no se ve árbol.
+- Juan de Miranda: balcones de madera abiertos y con su ancho, con peto de obra donde lo hay; galería acristalada en 6394025, planta baja abierta en 6394022, balaustrada en 6294236 y drago en 6294241. Las medidas de los balcones son aproximadas. La carpintería lleva su color.
+- Todas las zonas: las fachadas y los muros en sombra ya no se oscurecen de más.
+
+## Qué cambió en la 13 respecto a la 12
 - Tejados de teja en 1.874 edificios de las trece zonas, con su color y su subida. Se reconocen por el color de la ortofoto y la pendiente del LiDAR, y se dibujan a cuatro aguas. Solo se detectan los de planta sencilla, así que faltan casas.
 - Calle Juan de Miranda: 14 fachadas descritas hueco a hueco (puertas, ventanas, balcones, muro y verja) y 4 solo con color, porque la foto no enseña bien su fachada a esta calle. Lo que tapa un muro o un árbol es supuesto.
 - «Anotar fachada», al pasear: se pulsa un edificio y se eligen colores, plantas, tejado y el tipo de cada hueco. Se ve al momento, se guarda en el aparato y se descarga como archivo para incorporarlo a la siguiente versión.
@@ -61,7 +66,7 @@ Seis zonas tienen un clima menos seguro, porque su estación está lejos, a otra
 Sin validar con medidas a pie de calle.
 
 ## Cálculos
-No cambian. En las siete zonas anteriores, los mapas de calor son idénticos a los de la 10.2.
+No cambian. En las siete zonas anteriores, los mapas de calor son idénticos a los de la 10.2 (en la 13.1 se ha vuelto a comprobar Santa Cruz, Duggi y La Salle; el código de cálculo no se ha tocado).
 
 ## Comprobado
 - El paseo empieza en el punto marcado en las trece zonas (comprobado en la versión 12).
@@ -69,4 +74,4 @@ No cambian. En las siete zonas anteriores, los mapas de calor son idénticos a l
 - Índice, orden, enlaces, selector y vista de móvil. Probada solo en Chrome. No se ha medido la fluidez en un equipo real.
 
 ## Rehacer
-`codigo/`: por zona, `prep.sh` (datos), `calle_zona.py` (plantas, muros y fachadas), `fichas_zona.py` (Juan de Miranda), `tejas_zona.py` (tejados), `todo_zona.sh` (suelo, pasos, árboles, imagen y paquete); `palm_cand.py` y `palm_clas.py` para las palmeras; `monta11.sh` monta el índice y los HTML. `calle_zona.py` necesita la tabla de plantas del Catastro, que está en el corpus y no se incluye aquí.
+`codigo/`: por zona, `prep.sh` (datos), `calle_zona.py` (plantas, muros y fachadas), `fichas_zona.py` (Juan de Miranda), `tejas_zona.py` (tejados), `copas_zona.py` (sitio de los árboles, por ahora solo en Santa Cruz), `todo_zona.sh` (suelo, pasos, árboles, imagen y paquete); `palm_cand.py` y `palm_clas.py` para las palmeras; `monta11.sh` monta el índice y los HTML. `calle_zona.py` necesita la tabla de plantas del Catastro, que está en el corpus y no se incluye aquí.
