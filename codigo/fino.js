@@ -73,6 +73,14 @@ export function tramos(P,bw){const n=P.length,L=[],A=[];for(let i=0;i<n;i++){con
 let FI=[],fiT=null;export const vaciaFilas=()=>{FI=[];fiT=null};
 export const fila=(h,m)=>{const c=h.join('/')+'|'+(m||'');let i=FI.indexOf(c);if(i<0){FI.push(c);i=FI.length-1}return i+1};
 export function texFilas(){if(fiT)return fiT;const n=Math.max(1,FI.length),a=new Uint8Array(148*n*4);FI.forEach((k,i)=>{const[c,m]=k.split('|');if(m){const q=deFoto(m,.03,.1,.1);a.set([q.r,q.g,q.b].map(v=>Math.round(Math.sqrt(Math.min(1,v))*255)),(i*148+144)*4);a[(i*148+144)*4+3]=255}c.split('/').slice(0,12).forEach((f,p)=>[...f].slice(0,12).forEach((q,j)=>{a[(i*148+p*12+j)*4]=(1+'VPGBME.WALN'.indexOf(q))*20}))});fiT=new T.DataTexture(a,148,n);fiT.minFilter=fiT.magFilter=T.NearestFilter;fiT.needsUpdate=true;return fiT}
+// Composición verosímil de una fachada a la calle desde 1945: columnas que se repiten en todas las plantas. No sale de fotos
+export function composicion(e,k,md,t,co){if(e.fa||md.s<1||md.s>2||md.n<2||t.n<2||t.n>12||t.l<5)return null;const r=az(k+71),n=t.n,p=az(k+72),C=Array(n).fill('V');if(r<.3)return null;
+  const an=t.l/n;if(r<.5){const d=p<.5?2:3,o=az(k+73)*d|0;for(let j=o;j<n;j+=d)C[j]=an>2.2?'N':'B'}
+  else if(r<.65){for(let j=0;j<n;j++)C[j]=an>2.3?'L':'V';C[p<.5?0:n-1]='B'}
+  else if(r<.78){C[p<.5?0:n-1]='W';if(n>3)C[n>>1]='B'}
+  else if(r<.9){const a=n>3?1:0;for(let j=a;j<Math.max(a+1,n-a);j++)C[j]='B'}
+  else{for(let j=0;j<n>>1;j++)C[j]=C[n-1-j]=j%2?'B':'V';if(n%2)C[n>>1]='.'}
+  const po=az(k+74)*n|0,B=C.map((_,j)=>co?(j===po&&n>2?'P':'E'):j===po?'P':(e[3]||1965)>1968&&(j===(po+1)%n||j===(po+2)%n&&p<.4)?'G':'V').join(''),c=C.join(''),h=[B];for(let f=1;f<Math.min(12,md.n);f++)h.push(f===md.n-1&&az(k+75)<.3?c.replace(/[BN]/g,'V'):c);return h}
 // Tejados a cuatro aguas con alero, del tamaño y la subida medidos: [edificio,x,y,largo,ancho,giro,alero,subida,color]
 export function tejados(L,z0){const gr=new T.Group();gr.name='teja';if(!L.length)return gr;const P=[],N=[],C=[],U=[],K=[],vo=.4;
   for(const[k,x,y,la,an,g,al,su,co,leido]of L){const ve=leido>.1?leido:vo,a=la/2+ve,b=an/2+ve,c=Math.cos(g),s=Math.sin(g),r=Math.max(0,a-b),y0=al-z0-.05,p=(u,v,h)=>[x+c*u-s*v,y0+h,-(y+s*u+c*v)],q=new T.Color(co),m=(q.r+q.g+q.b)/3;if(leido)q.lerp(new T.Color(m,m,m),.2).multiplyScalar(1.15);else q.setRGB(m+(q.r-m)*1.3,m+(q.g-m)*1.15,m+(q.b-m)*1.2).multiplyScalar(.86);
@@ -159,7 +167,7 @@ function balconMadera(b){const G=[],S=1.05,ma=b.cb?deFoto(b.cb,.05,.15,.15):new 
 export function balcones(L){const AN=L.filter(b=>b.an);L=L.filter(b=>!b.an);
   const caja=(w,h,d,x,y,z)=>{const g=new T.BoxGeometry(w,h,d);g.translate(x,y,z);return g},gr=new T.Group();
   const obra=mergeGeometries([caja(1,.14,.95,0,-.07,.475),caja(1,.95,.09,0,.475,.905),caja(.04,.95,.86,-.48,.475,.45),caja(.04,.95,.86,.48,.475,.45)]);
-  const reja=mergeGeometries([caja(1,.05,.05,0,1,.87),caja(1,.03,.03,0,.12,.87),...Array.from({length:19},(_,i)=>caja(.009,.9,.02,-.49+i*.0544,.55,.87)),caja(.018,.05,.87,-.49,1,.45),caja(.018,.05,.87,.49,1,.45)]),losa=caja(1,.12,.92,0,-.06,.46);
+  const reja=mergeGeometries([caja(1,.05,.05,0,1,.87),caja(1,.03,.03,0,.12,.87),...Array.from({length:19},(_,i)=>caja(.009,.9,.02,-.49+i*.0544,.55,.87)),...[-.49,.49].flatMap(x=>[caja(.012,.05,.87,x,1,.45),caja(.012,.03,.87,x,.12,.45),...Array.from({length:7},(_,i)=>caja(.007,.9,.016,x,.55,.1+i*.128))])]),losa=caja(1,.12,.92,0,-.06,.46);
   const mad=mergeGeometries([caja(1,.16,1,0,-.08,.5),caja(1,.08,.08,0,1,.95),caja(1,.42,.05,0,.24,.95),caja(.02,.9,.95,-.49,.5,.48),caja(.02,.9,.95,.49,.5,.48),...Array.from({length:15},(_,i)=>caja(.018,.6,.04,-.47+i*.067,.72,.95)),...[-.485,-.16,.16,.485].map(x=>caja(.035,2.5,.1,x,1.25,.93)),caja(1.06,.1,1.2,0,2.55,.55)]);
   const tipos=[[obra,1],[reja,2],[losa,2],[mad,3]],m=new T.Matrix4(),q=new T.Quaternion(),Y=new T.Vector3(0,1,0);
   for(const[g,t]of tipos){const B=L.filter(b=>b.t===t);if(!B.length)continue;const o=new T.InstancedMesh(g,new T.MeshLambertMaterial({toneMapped:false,color:g===reja?0x2b2d2e:0xffffff}),B.length);
@@ -220,3 +228,24 @@ export function arbolesFinos(A,altura){
   inst(tp,mt,P,a=>[V(a[0],altura(a[0],a[1])-.2,-a[1]),V(.36,hp(a)+.2,.36)]);
   if(R.length){const[a1,a2]=drago(),f=a=>[V(a[0],altura(a[0],a[1]),-a[1]),V(a[3]*1.5,a[2]*.95,a[3]*1.5)];inst(a1,new T.MeshLambertMaterial({color:'#9a8f7d'}),R,f);inst(a2,new T.MeshLambertMaterial({color:'#5c7455',side:T.DoubleSide}),R,f)}
   gr.name='arboles';return gr}
+
+// ---------- nombres de calle pintados en el suelo: siguen el eje de la vía y se dan la vuelta para leerse desde donde se mira
+export function nombres(V,altura){const gr=new T.Group();gr.name='nombres';if(!V||!V.length)return gr;
+  const N=[...new Set(V.map(v=>v[0]))],W=2048,F=30,A=40,c=document.createElement('canvas'),g=c.getContext('2d'),tipo=`600 ${F}px "Trebuchet MS","Segoe UI",Arial,sans-serif`,M=new Map();g.font=tipo;let x=0,y=0;
+  for(const n of N){const w=Math.min(W,Math.ceil(g.measureText(n).width)+16);if(x+w>W){x=0;y+=A}M.set(n,[x,y,w]);x+=w}c.width=W;c.height=y+A;const H=c.height;g.font=tipo;g.textBaseline='middle';g.lineJoin='round';g.lineWidth=7;g.strokeStyle='rgba(18,26,48,.8)';g.fillStyle='#fff';for(const[n,[x,y,w]]of M){g.strokeText(n,x+8,y+A/2,w-16);g.fillText(n,x+8,y+A/2,w-16)}
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
+  const capa=(alto,cada,sube)=>{const P=[],U=[],I=[],E=[],yo=[];
+    for(const[n,q]of V){const S=[0];for(let i=2;i<q.length;i+=2)S.push(S[S.length-1]+Math.hypot(q[i]-q[i-2],q[i+1]-q[i-1]));const L=S[S.length-1],[tx,ty,tw]=M.get(n);let al=alto,la=tw/A*al;if(la>L*.92){al*=L*.92/la;la=L*.92;if(al<alto*.55)continue}
+      const en=s=>{let i=1;while(i<S.length-1&&S[i]<s)i++;const f=(s-S[i-1])/(S[i]-S[i-1]||1),a=i*2-2;return[q[a]+(q[a+2]-q[a])*f,q[a+1]+(q[a+3]-q[a+1])*f]},nu=Math.max(1,Math.round(L/cada));
+      for(let j=0;j<nu;j++){const s0=(j+.5)*L/nu-la/2,m=en(s0+la/2),a=en(s0),b=en(s0+la),cu=Math.hypot(b[0]-a[0],b[1]-a[1]);if(cu<la*.9||E.some(e=>Math.hypot(e.x-m[0],e.y-m[1])<(e.n===n?cada*.6:(e.la+la)*.42)))continue;
+        const k=Math.max(2,Math.min(14,Math.ceil(la/2.5))),i0=P.length/3;for(let i=0;i<=k;i++){const s=s0+la*i/k,p=en(s),r=en(Math.min(L,s+1)),z=en(Math.max(0,s-1)),dx=r[0]-z[0],dy=r[1]-z[1],l=Math.hypot(dx,dy)||1;for(const v of[.5,-.5]){const X=p[0]-dy/l*al*v,Y=p[1]+dx/l*al*v;P.push(X,altura(X,Y)+sube,-Y);U.push(tx+tw*i/k,ty+(v>0?0:A))}if(i<k){const o=i0+i*2;I.push(o,o+1,o+2,o+2,o+1,o+3)}}
+        E.push({x:m[0],y:m[1],la,n,i0,k,dx:(b[0]-a[0])/cu,dy:(b[1]-a[1])/cu,caja:[tx,ty,tw],f:false})}}
+    for(let i=0;i<U.length;i+=2){U[i]/=W;U[i+1]=1-U[i+1]/H}
+    const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));const uv=new T.Float32BufferAttribute(U,2);G.setAttribute('uv',uv);G.setIndex(I);
+    const o=new T.Mesh(G,new T.MeshBasicMaterial({map:t,transparent:true,opacity:.92,depthWrite:false,side:T.DoubleSide,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6}));o.renderOrder=5;o.frustumCulled=false;o.userData.E=E;
+    // hx, hy: hacia dónde mira la cámara. Se lee bien si el texto va de izquierda a derecha
+    o.userData.gira=(hx,hy)=>{let ca=false;for(const e of E){const f=e.dx*hy-e.dy*hx<0;if(f===e.f)continue;e.f=f;ca=true;const[a,b,w]=e.caja;for(let i=0;i<=e.k;i++)for(let v=0;v<2;v++){const q=f?1-i/e.k:i/e.k,r=f?1-v:v;uv.setXY(e.i0+i*2+v,(a+w*q)/W,1-(b+A*r)/H)}}if(ca)uv.needsUpdate=true};
+    gr.add(o);return o};
+  const u=capa(4.2,110,.3);gr.remove(u);u.geometry.dispose();u.material.dispose();gr.userData={bajo:capa(1,55,.07),puntos:u.userData.E.map(e=>({n:e.n,x:e.x,y:e.y,h:altura(e.x,e.y)}))};return gr}
+// calle con nombre más cercana a un punto, por distancia al eje
+export function viaDe(V,x,y,max=22,no=''){let b=max,n='';viaDe.d=0;for(const[m,q]of V)if(m!==no)for(let i=2;i<q.length;i+=2){const ax=q[i-2],ay=q[i-1],dx=q[i]-ax,dy=q[i+1]-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(ax+dx*t-x,ay+dy*t-y);if(d<b){b=d;n=m;viaDe.d=d}}return n}
