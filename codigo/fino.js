@@ -246,6 +246,6 @@ export function nombres(V,altura){const gr=new T.Group();gr.name='nombres';if(!V
     // hx, hy: hacia dónde mira la cámara. Se lee bien si el texto va de izquierda a derecha
     o.userData.gira=(hx,hy)=>{let ca=false;for(const e of E){const f=e.dx*hy-e.dy*hx<0;if(f===e.f)continue;e.f=f;ca=true;const[a,b,w]=e.caja;for(let i=0;i<=e.k;i++)for(let v=0;v<2;v++){const q=f?1-i/e.k:i/e.k,r=f?1-v:v;uv.setXY(e.i0+i*2+v,(a+w*q)/W,1-(b+A*r)/H)}}if(ca)uv.needsUpdate=true};
     gr.add(o);return o};
-  const u=capa(4.2,110,.3);gr.remove(u);u.geometry.dispose();u.material.dispose();gr.userData={bajo:capa(1,55,.07),puntos:u.userData.E.map(e=>({n:e.n,x:e.x,y:e.y,h:altura(e.x,e.y)}))};return gr}
+  const u=capa(4.2,110,.3);gr.remove(u);u.geometry.dispose();u.material.dispose();gr.userData={bajo:capa(1,32,.07),puntos:u.userData.E.map(e=>({n:e.n,x:e.x,y:e.y,h:altura(e.x,e.y)}))};return gr}
 // calle con nombre más cercana a un punto, por distancia al eje
 export function viaDe(V,x,y,max=22,no=''){let b=max,n='';viaDe.d=0;for(const[m,q]of V)if(m!==no)for(let i=2;i<q.length;i+=2){const ax=q[i-2],ay=q[i-1],dx=q[i]-ax,dy=q[i+1]-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(ax+dx*t-x,ay+dy*t-y);if(d<b){b=d;n=m;viaDe.d=d}}return n}

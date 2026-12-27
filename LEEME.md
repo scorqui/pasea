@@ -1,7 +1,7 @@
-# Pasea tu clima, versión 14: trece zonas de siete islas (27-12-2026)
+# Pasea tu clima, versión 14.1: trece zonas de siete islas (27-12-2026)
 
-Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 14: grupo PENSARes (ULL).
-Las versiones 10.2, 11, 12, 13, 13.1 y 13.2 se conservan aparte, completas.
+Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 14.1: grupo PENSARes (ULL).
+Las versiones 10.2, 11, 12, 13, 13.1, 13.2 y 14 se conservan aparte, completas.
 
 ## Cómo se abre
 Descomprime la carpeta y abre `index.html` con doble clic. No usa internet, salvo el botón que abre Google Street View en otra pestaña.
@@ -25,7 +25,11 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 
 Las palmeras son mínimos: puede faltar alguna.
 
-## Qué cambia respecto a la 13.2
+## Qué cambia respecto a la 14
+- «Pasear desde lo alto»: la cámara ya no sube ni baja a saltos. En 10.000 fotogramas simulados por zona (7.200 en Santa Cruz de La Palma), el mayor cambio de altura es de 23 cm por fotograma. A cambio, algún edificio alto puede tapar un momento el punto; la marca se sigue viendo.
+- A pie, los nombres pintados en el suelo se repiten más.
+
+## Qué cambió en la 14 respecto a la 13.2
 - «Pasear desde lo alto»: el mismo recorrido con la cámara detrás y por encima de las casas. Se ve sobre todo lo que sale de datos: planta y altura de cada edificio, ortofoto en los tejados, árboles y suelo. «Más cerca», «Más lejos», la rueda del ratón o arrastrar cambian la distancia. «Bajar a la calle» pasa al paseo a pie en el mismo punto. La temperatura es la de la calle, no la de la cámara.
 - Nombres de calle de OpenStreetMap: rótulos pequeños desde lo alto y en el mapa cercano; a pie, pintados en el suelo y junto a la temperatura, con el cruce más próximo. Se ocultan con un botón. Donde OpenStreetMap no tiene nombre no se pone nada. Sin contrastar con el callejero municipal.
 - Inicio del paseo: si se marca el mar, empieza en la calle más cercana a menos de 200 m; si no hay, avisa. Al cerrar la ficha del punto ya no se pierde la marca.
