@@ -50,7 +50,9 @@ const PARED=[
   ['#e4e1da','#d2cec5','#c9c3b6','#ece9e2','#b9b4aa','#d8ccb8']];
 let BLANCO=0;export const blancura=v=>{BLANCO=v}; // parte de fachadas encaladas: en Lanzarote predomina el blanco
 const CAL=['#f4f1ea','#efece4','#f6f4ef','#e9e6de'];
-export const colorPared=(e,k)=>{if(e.fa){const c=new T.Color(e.fa.c),l=c.r*.3+c.g*.59+c.b*.11;/* el color leído en la foto ya lleva su sombra: los oscuros se aclaran para no ensombrecerlos dos veces */if(l<.19)c.lerp(new T.Color(l,l,l),.45).multiplyScalar(.19/l);return c}const P=az(k+9)<BLANCO?CAL:PARED[estilo(e)];return new T.Color(P[az(k+3)*P.length|0]).multiplyScalar(.9+.12*az(k))};
+// El color leído en la foto ya lleva su sombra: los oscuros se aclaran para no ensombrecerlos dos veces, y todos pierden algo de viveza
+const deFoto=(h,min=.27,gris=.12)=>{const c=new T.Color(h),l=c.r*.3+c.g*.59+c.b*.11;c.lerp(new T.Color(l,l,l),l<min?.5:gris);return l<min?c.multiplyScalar(min/Math.max(l,.01)):c};
+export const colorPared=(e,k)=>{if(e.fa&&e.fa.c)return deFoto(e.fa.c);const P=az(k+9)<BLANCO?CAL:PARED[estilo(e)];return new T.Color(P[az(k+3)*P.length|0]).multiplyScalar(.9+.12*az(k))};
 // Azoteas: los puntos medidos se llevan al nivel llano dominante más cercano, para que no salgan onduladas. Las cubiertas inclinadas antiguas se dejan como están.
 export function azoteas(ps,B){for(const e of B){const o=e[10],n=e[11];if(n<6)continue;
   // casa antigua: conserva sus aguas, pero sin puntos que en realidad son de la torre de al lado
@@ -67,14 +69,28 @@ export function tramos(P,bw){const n=P.length,L=[],A=[];for(let i=0;i<n;i++){con
   const gira=i=>{let d=A[i]-A[(i+n-1)%n];d=Math.abs(Math.atan2(Math.sin(d),Math.cos(d)));return L[i]>.05&&d>.2};let i0=0;while(i0<n&&!gira(i0))i0++;i0%=n;
   const R=[];let r=null;for(let q=0;q<n;q++){const i=(i0+q)%n;if(!r||gira(i)){r={i:[],l:0};R.push(r)}r.i.push([i,r.l]);r.l+=L[i]}
   for(const r of R)r.n=r.l<1.5?0:Math.max(1,Math.round(r.l/bw));return R}
+// Fachadas descritas hueco a hueco: cada fila de la textura es una fachada, 12 plantas por 12 huecos
+let FI=[],fiT=null;export const vaciaFilas=()=>{FI=[];fiT=null};
+export const fila=h=>{const c=h.join('/');let i=FI.indexOf(c);if(i<0){FI.push(c);i=FI.length-1}return i+1};
+export function texFilas(){if(fiT)return fiT;const n=Math.max(1,FI.length),a=new Uint8Array(144*n*4);FI.forEach((c,i)=>c.split('/').slice(0,12).forEach((f,p)=>[...f].slice(0,12).forEach((q,j)=>{a[(i*144+p*12+j)*4]=(1+'VPGBME.'.indexOf(q))*30})));fiT=new T.DataTexture(a,144,n);fiT.minFilter=fiT.magFilter=T.NearestFilter;fiT.needsUpdate=true;return fiT}
+// Tejados a cuatro aguas con alero, del tamaño y la subida medidos: [edificio,x,y,largo,ancho,giro,alero,subida,color]
+export function tejados(L,z0){const gr=new T.Group();gr.name='teja';if(!L.length)return gr;const P=[],N=[],C=[],U=[],K=[],vo=.4;
+  for(const[k,x,y,la,an,g,al,su,co,leido]of L){const a=la/2+vo,b=an/2+vo,c=Math.cos(g),s=Math.sin(g),r=Math.max(0,a-b),y0=al-z0-.05,p=(u,v,h)=>[x+c*u-s*v,y0+h,-(y+s*u+c*v)],q=new T.Color(co),m=(q.r+q.g+q.b)/3;if(leido)q.lerp(new T.Color(m,m,m),.45).multiplyScalar(1.1);else q.setRGB(m+(q.r-m)*1.3,m+(q.g-m)*1.15,m+(q.b-m)*1.2).multiplyScalar(.86);
+    const V=[p(-a,-b,0),p(a,-b,0),p(a,b,0),p(-a,b,0),p(-r,0,su),p(r,0,su)],pone=(I,uv)=>{const[A,B,D]=I.map(i=>new T.Vector3(...V[i])),n=B.clone().sub(A).cross(D.clone().sub(A)).normalize();if(n.y<0){I=[I[0],I[2],I[1]];uv=[uv[0],uv[2],uv[1]];n.negate()}I.forEach((i,j)=>{P.push(...V[i]);N.push(n.x,n.y,n.z);C.push(q.r,q.g,q.b);U.push(...uv[j]);K.push(k)})},h=Math.hypot(b,su);
+    pone([0,1,5],[[-a,0],[a,0],[r,h]]);pone([0,5,4],[[-a,0],[r,h],[-r,h]]);pone([2,3,4],[[a,0],[-a,0],[-r,h]]);pone([2,4,5],[[a,0],[-r,h],[r,h]]);pone([1,2,5],[[-b,0],[b,0],[0,h]]);pone([3,0,4],[[-b,0],[b,0],[0,h]])}
+  const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));G.setAttribute('color',new T.Float32BufferAttribute(C,3));G.setAttribute('uv',new T.Float32BufferAttribute(U,2));G.userData.k=K;
+  const m=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,toneMapped:false});m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vT;').replace('#include <begin_vertex>','#include <begin_vertex>\nvT=uv;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vT;float ht(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}').replace('#include <color_fragment>',`#include <color_fragment>
+   {float w=max(fwidth(vT.x),.0005),an=clamp(1.2-w*9.,0.,1.);float c=abs(fract(vT.x/.24)-.5)*2.;vec2 i=vec2(floor(vT.x/.24),floor(vT.y/.38));float j=fract(vT.y/.38);
+    diffuseColor.rgb*=mix(1.,(.62+.5*c)*(.86+.28*ht(i))*(1.-.25*smoothstep(.86,1.,j)),an);diffuseColor.rgb*=.9+.2*ht(floor(vT*.7));}`)};
+  const o=new T.Mesh(G,m);o.castShadow=o.receiveShadow=true;gr.add(o);return gr}
 export const MURO_V=['attribute vec4 muro,hueco,casa;varying vec4 vM,vB,vC;varying vec3 vNw;','vM=muro;vB=hueco;vC=casa;vNw=normal;'];
-export const MURO_F=[`varying vec4 vM,vB,vC;varying vec3 vNw;
+export const MURO_F=[`uniform sampler2D filas;varying vec4 vM,vB,vC;varying vec3 vNw;
   float h2(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*37.);}
   float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}
   float caja(vec2 p,vec2 a,vec2 b,vec2 w){vec2 q=smoothstep(a-w,a+w,p)*(1.-smoothstep(b-w,b+w,p));return q.x*q.y;}
   float barra(float x,float m,float w){return 1.-smoothstep(m-w,m+w,abs(x));}`,
 `diffuseColor.rgb=vColor.rgb;
-  {float st=floor(vC.x+.5),sem=floor(vC.y*251.+.5)/251.,gf=vC.z,fh=vC.w,y=vM.y,bw=vB.z,cc=floor(vB.w+.5),calle=mod(cc,2.),n=vB.y,bal=mod(floor(cc/2.),4.),com0=step(7.5,cc);vec2 w=vec2(max(fwidth(vM.x),.0005),max(fwidth(y),.0005))*.6;
+  {float st=floor(vC.x+.5),sem=floor(vC.y*251.+.5)/251.,gf=vC.z,fh=vC.w,y=vM.y,bw=vB.z,cc=floor(vB.w+.5),idf=floor(cc/16.),calle=mod(cc,2.),n=vB.y,bal=mod(floor(cc/2.),4.),com0=step(7.5,mod(cc,16.));vec2 w=vec2(max(fwidth(vM.x),.0005),max(fwidth(y),.0005))*.6;
    float an=clamp(1.-w.x*1.3,0.,1.);float baja=step(y,gf),k=baja>.5?0.:1.+floor((y-gf)/fh),yl=baja>.5?y:mod(y-gf,fh),fhh=baja>.5?gf:fh;
    float bi=floor(vB.x),x=(fract(vB.x)-.5)*bw,r1=h2(vec2(bi+sem*91.,k+3.)),r2=h2(vec2(bi+sem*37.,17.)),r3=h2(vec2(sem*53.,k*0.+5.)),r4=h2(vec2(sem*71.,9.));
    vec3 pared=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,.68);
@@ -95,6 +111,9 @@ export const MURO_F=[`varying vec4 vM,vB,vC;varying vec3 vNw;
        else if(r2<.3){puerta=2.;a=vec2(-min(1.35,bw*.42),0.);b=vec2(-a.x,2.4);}
        else if(r2<.55){puerta=1.;a=vec2(-.5,0.);b=vec2(.5,2.25);}}
    }else{a=vec2(-bw*.5+.12,.95);b=vec2(bw*.5-.12,min(2.55,fhh-.4));marco=.045;if(hayl>.5||baja*calle>.5){a.y=.12;b.y=min(3.1,fhh-.4);}}
+   // hueco anotado: 1 ventana, 2 puerta, 3 garaje, 4 y 5 balcón, 6 escaparate, 7 pared
+   if(idf>.5){float q=floor(texelFetch(filas,ivec2(int(min(k,11.))*12+int(min(bi,11.)),int(idf)-1),0).r*8.5+.5);puerta=0.;local=0.;float hw=min(.75,bw*.34);a=vec2(-hw,1.);b=vec2(hw,min(2.2,fhh-.35));
+     if(q<.5||q>6.5)b.y=a.y-2.;else if(q>5.5){local=1.;a=vec2(-bw*.5+.22,.35);b=vec2(bw*.5-.22,min(2.55,fhh-.3));}else if(q>3.5)a.y=.06;else if(q>2.5){puerta=2.;a=vec2(-min(1.35,bw*.44),0.);b=vec2(-a.x,min(2.4,fhh-.3));}else if(q>1.5){puerta=1.;a=vec2(-.5,0.);b=vec2(.5,min(2.25,fhh-.3));}}
    float libre=step(vM.z+.4*step(.1,vM.z),y-yl+a.y+.001)*step(y-yl+b.y,vM.w-.18)*step(.5,n)*step(a.y+.5,b.y);
    vec2 p=vec2(x,yl);
    // zócalo, recercados, cornisa y cantos de forjado
@@ -133,7 +152,7 @@ export function balcones(L){
   const mad=mergeGeometries([caja(1,.16,1,0,-.08,.5),caja(1,.08,.08,0,1,.95),caja(1,.42,.05,0,.24,.95),caja(.02,.9,.95,-.49,.5,.48),caja(.02,.9,.95,.49,.5,.48),...Array.from({length:15},(_,i)=>caja(.018,.6,.04,-.47+i*.067,.72,.95)),...[-.485,-.16,.16,.485].map(x=>caja(.035,2.5,.1,x,1.25,.93)),caja(1.06,.1,1.2,0,2.55,.55)]);
   const tipos=[[obra,1],[reja,2],[losa,2],[mad,3]],m=new T.Matrix4(),q=new T.Quaternion(),Y=new T.Vector3(0,1,0);
   for(const[g,t]of tipos){const B=L.filter(b=>b.t===t);if(!B.length)continue;const o=new T.InstancedMesh(g,new T.MeshLambertMaterial({color:g===reja?0x2b2d2e:0xffffff}),B.length);
-    B.forEach((b,i)=>{q.setFromAxisAngle(Y,Math.atan2(b.nx,b.nz));m.compose(new T.Vector3(b.x,b.y,b.z),q,new T.Vector3(b.w,1,1));o.setMatrixAt(i,m);if(g!==reja)o.setColorAt(i,g===mad?new T.Color(['#3a2416','#24402c','#4a2f1c'][az(b.k+4)*3|0]):b.c)});
+    B.forEach((b,i)=>{q.setFromAxisAngle(Y,Math.atan2(b.nx,b.nz));m.compose(new T.Vector3(b.x,b.y,b.z),q,new T.Vector3(b.w,1,1));o.setMatrixAt(i,m);if(g!==reja)o.setColorAt(i,g===mad?(b.cb?deFoto(b.cb,.075,.55):new T.Color(['#3a2416','#24402c','#4a2f1c'][az(b.k+4)*3|0])):b.c)});
     o.castShadow=o.receiveShadow=true;o.frustumCulled=false;gr.add(o)}
   gr.name='balcones';return gr}
 
@@ -141,10 +160,10 @@ export function balcones(L){
 export function muros(L,altura,B){
   const gr=new T.Group(),n=L.length,m=new T.Matrix4(),q=new T.Quaternion(),Y=new T.Vector3(0,1,0);if(!n)return gr;
   const mu=new T.InstancedMesh(new T.BoxGeometry(1,1,1).translate(0,.5,0),new T.MeshLambertMaterial({color:0xffffff}),n),al=new T.InstancedMesh(new T.BoxGeometry(1,1,1).translate(0,.5,0),new T.MeshLambertMaterial({color:0xffffff}),n),S=[],V=[];
-  L.forEach((w,i)=>{const[x0,y0,x1,y1,h,g,e]=w,l=Math.hypot(x1-x0,y1-y0)+.12,a=Math.atan2(y1-y0,x1-x0),x=(x0+x1)/2,y=(y0+y1)/2,z=Math.min(altura(x0,y0),altura(x1,y1),altura(x,y)),z1=Math.max(altura(x0,y0),altura(x1,y1),altura(x,y)),r=az(e+5);
+  L.forEach((w,i)=>{let[x0,y0,x1,y1,h,g,e]=w;const l=Math.hypot(x1-x0,y1-y0)+.12,a=Math.atan2(y1-y0,x1-x0),x=(x0+x1)/2,y=(y0+y1)/2,z=Math.min(altura(x0,y0),altura(x1,y1),altura(x,y)),z1=Math.max(altura(x0,y0),altura(x1,y1),altura(x,y)),r=az(e+5);
     // muro de obra hasta 1,1 m y, encima, seto si la foto es verde o verja si no
-    const mh=(g?Math.min(h*.55,.9):h<1.35?h:r<.45?h:1.05)+(z1-z);q.setFromAxisAngle(Y,a);m.compose(new T.Vector3(x,z-.3,-y),q,new T.Vector3(l,mh+.3,.2));mu.setMatrixAt(i,m);
-    const c=e>=0?colorPared(B[e],e).lerp(new T.Color(r<.3?'#8d8375':'#e9e5dc'),r<.3?.8:.45):new T.Color('#cfc9bd');mu.setColorAt(i,c);m.compose(new T.Vector3(x,z+mh,-y),q,new T.Vector3(l,.07,.28));al.setMatrixAt(i,m);al.setColorAt(i,c.clone().multiplyScalar(.82));
+    const fa=e>=0&&B[e].fa||{};if(fa.re)g=fa.re==='seto'?1:0;const mh=(fa.hm!=null&&fa.re?Math.max(.12,fa.re==='nada'?h:fa.hm):g?Math.min(h*.55,.9):h<1.35?h:r<.45?h:1.05)+(z1-z);q.setFromAxisAngle(Y,a);m.compose(new T.Vector3(x,z-.3,-y),q,new T.Vector3(l,mh+.3,.2));mu.setMatrixAt(i,m);
+    const c=fa.cm?deFoto(fa.cm,.34,.3):e>=0?colorPared(B[e],e).lerp(new T.Color(r<.3?'#8d8375':'#e9e5dc'),r<.3?.8:.45):new T.Color('#cfc9bd');mu.setColorAt(i,c);m.compose(new T.Vector3(x,z+mh,-y),q,new T.Vector3(l,.07,.28));al.setMatrixAt(i,m);al.setColorAt(i,c.clone().multiplyScalar(.82));
     if(g)S.push([x,y,z+mh-.15,l,Math.max(.6,h+z1-z-mh+.25),a,i]);else if(mh<h+(z1-z)-.3)V.push([x,y,z+mh,l,h+z1-z-mh,a])});
   if(S.length){const o=new T.InstancedMesh(copaHojas(),abre(hojaTex()),S.length*2),nu=new T.InstancedMesh(new T.BoxGeometry(1,1,1).translate(0,.5,0),new T.MeshLambertMaterial({color:'#2f3f22'}),S.length),k=new T.Color();
     S.forEach(([x,y,z,l,h,a,i],j)=>{q.setFromAxisAngle(Y,a);m.compose(new T.Vector3(x,z,-y),q,new T.Vector3(l,h*.86,.5));nu.setMatrixAt(j,m);for(const s of[0,1]){const u=(s-.5)*l*.5;m.compose(new T.Vector3(x+Math.cos(a)*u,z+h*.48,-y-Math.sin(a)*u),q,new T.Vector3(l*.36,h*.62,.62));o.setMatrixAt(j*2+s,m);o.setColorAt(j*2+s,k.set('#5d7a3c').multiplyScalar(.9+.5*az(i+s)))}});o.castShadow=o.receiveShadow=true;o.frustumCulled=nu.frustumCulled=false;gr.add(o,nu)}

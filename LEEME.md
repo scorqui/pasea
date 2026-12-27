@@ -1,7 +1,7 @@
-# Pasea tu clima, versión 12: trece zonas de siete islas (27-12-2026)
+# Pasea tu clima, versión 13: trece zonas de siete islas (27-12-2026)
 
-Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 12: grupo PENSARes (ULL).
-Las versiones 10.2 y 11 se conservan aparte, completas.
+Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 13: grupo PENSARes (ULL).
+Las versiones 10.2, 11 y 12 se conservan aparte, completas.
 
 ## Cómo se abre
 Descomprime la carpeta y abre `index.html` con doble clic. No usa internet, salvo el botón que abre Google Street View en otra pestaña.
@@ -25,7 +25,12 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 
 Las palmeras son mínimos: puede faltar alguna.
 
-## Qué cambia respecto a la 11
+## Qué cambia respecto a la 12
+- Tejados de teja en 1.874 edificios de las trece zonas, con su color y su subida. Se reconocen por el color de la ortofoto y la pendiente del LiDAR, y se dibujan a cuatro aguas. Solo se detectan los de planta sencilla, así que faltan casas.
+- Calle Juan de Miranda: 14 fachadas descritas hueco a hueco (puertas, ventanas, balcones, muro y verja) y 4 solo con color, porque la foto no enseña bien su fachada a esta calle. Lo que tapa un muro o un árbol es supuesto.
+- «Anotar fachada», al pasear: se pulsa un edificio y se eligen colores, plantas, tejado y el tipo de cada hueco. Se ve al momento, se guarda en el aparato y se descarga como archivo para incorporarlo a la siguiente versión.
+
+## Qué cambió en la 12 respecto a la 11
 - Seis zonas nuevas: Puerto del Rosario, Los Llanos, Santa Cruz de La Palma, San Sebastián de La Gomera, Valverde y Meridiano.
 - «Pasear aquí» empieza en el punto marcado. Si se marca un edificio o el mar, empieza en la calle más cercana.
 - Número de plantas de cada edificio según el Catastro, cuando da una altura de planta posible.
@@ -43,7 +48,7 @@ Las palmeras son mínimos: puede faltar alguna.
 ## Qué es verosímil, no real
 - Ventanas, puertas, balcones y colores de fachada en todas las calles salvo Juan de Miranda. En Juan de Miranda, la posición exacta de ventanas y balcones también es aproximada.
 - La forma de los árboles que no son palmeras ni dragos.
-- Los tejados de teja salen casi planos.
+- Los tejados de teja de planta complicada siguen casi planos.
 - De cerca, la textura de asfalto, losas y bordillos.
 
 ## Clima
@@ -59,8 +64,9 @@ Sin validar con medidas a pie de calle.
 No cambian. En las siete zonas anteriores, los mapas de calor son idénticos a los de la 10.2.
 
 ## Comprobado
-- El paseo empieza a 0,00 m del punto marcado en seis puntos de cada una de diez zonas (no en Los Cristianos, Schamann ni Vecindario, que usan el mismo código).
+- El paseo empieza en el punto marcado en las trece zonas (comprobado en la versión 12).
+- «Anotar fachada»: guardar, volver a dibujar y conservar la nota al recargar.
 - Índice, orden, enlaces, selector y vista de móvil. Probada solo en Chrome. No se ha medido la fluidez en un equipo real.
 
 ## Rehacer
-`codigo/`: por zona, `prep.sh` (datos), `calle_zona.py` (plantas, muros y fachadas), `todo_zona.sh` (suelo, pasos, árboles, imagen y paquete); `palm_cand.py` y `palm_clas.py` para las palmeras; `monta11.sh` monta el índice y los HTML. `calle_zona.py` necesita la tabla de plantas del Catastro, que está en el corpus y no se incluye aquí.
+`codigo/`: por zona, `prep.sh` (datos), `calle_zona.py` (plantas, muros y fachadas), `fichas_zona.py` (Juan de Miranda), `tejas_zona.py` (tejados), `todo_zona.sh` (suelo, pasos, árboles, imagen y paquete); `palm_cand.py` y `palm_clas.py` para las palmeras; `monta11.sh` monta el índice y los HTML. `calle_zona.py` necesita la tabla de plantas del Catastro, que está en el corpus y no se incluye aquí.
