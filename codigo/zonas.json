@@ -1,0 +1,8 @@
+[
+{"id": "cristianos", "nombre": "Arona: Los Cristianos", "corto": "Los Cristianos", "vista": [-80, 190, -420, 460, 980], "lugar": "Arona, Tenerife"},
+{"id": "laguna", "nombre": "La Laguna centro", "corto": "La Laguna", "vista": [-30, 30, -190, 430, 560], "lugar": "San Cristóbal de La Laguna, Tenerife"},
+{"id": "cuesta", "nombre": "La Laguna: La Cuesta", "corto": "La Cuesta", "vista": [0, 0, -160, 430, 560], "lugar": "San Cristóbal de La Laguna, Tenerife"},
+{"id": "santacruz", "nombre": "Santa Cruz: Duggi y La Salle", "corto": "Santa Cruz", "vista": [60, 40, -120, 430, 600], "lugar": "Duggi y La Salle, Santa Cruz de Tenerife"},
+{"id": "vecindario", "nombre": "Santa Lucía: Vecindario", "corto": "Vecindario", "vista": [150, 40, -60, 430, 600], "lugar": "Santa Lucía de Tirajana, Gran Canaria"},
+{"id": "schamann", "nombre": "Las Palmas: Schamann", "corto": "Schamann", "vista": [-60, -60, -260, 430, 500], "lugar": "Las Palmas de Gran Canaria"},
+{"id": "arrecife", "nombre": "Arrecife centro", "corto": "Arrecife", "vista": [120, 160, -80, 430, 760], "lugar": "Arrecife, Lanzarote"}]

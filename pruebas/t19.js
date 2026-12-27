@@ -1,0 +1,8 @@
+// node t19.js zona... : mismos cálculos en v10.2 y en el HTML v11 de cada zona
+const {chromium}=require('playwright-core');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const abre=async u=>{const p=await(await b.newContext({viewport:{width:320,height:240},offline:true})).newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('request',r=>/^https?:/.test(r.url())&&console.log('EXTERNA',r.url()));await p.addInitScript(()=>{window.__parado=true});await p.goto('file://'+u);await p.waitForFunction(()=>window.__app,null,{timeout:80000});return p};
+const cal=p=>p.evaluate(()=>{const A=__app,o=[A.D.id],a=A.D.arboles[5],op=h=>({mes:8,hora:h,dia:'cal',fut:'hoy',viento:.5}),f=new Float32Array(A.D.W*A.D.H);const suma=()=>{let s=0,n=0,x=0;for(let i=0;i<f.length;i++)if(f[i]===f[i]){s+=f[i];n++;x=(x*31+Math.round(f[i]*1000))%2147483647}return[n,(s/n).toFixed(4),x].join('/')};
+ for(const h of[10,14,17]){A.Z.mapa(op(h),[],'utci',f);o.push(suma())}A.Z.mapa(op(14),[{t:'laurel',x:a[0]+12,y:a[1],rot:0},{t:'laurel',x:a[0],y:a[1]+15,rot:0}],'utci',f);o.push(suma());return o});
+for(const z of process.argv.slice(2)){const p=await abre('/root/w/out/v10/index.html#'+z),r=await cal(p);await p.context().close();const q=await abre('/root/w/out/v11/descarga/'+z+'.html'),s=await cal(q);await q.context().close();console.log(z,r.length===5&&r.every((v,i)=>v===s[i])?'IGUALES':'DISTINTOS',r.join(' '),r.join()===s.join()?'':s.join(' '))}
+await b.close()})().catch(e=>{console.log('FALLO',e.message.slice(0,300));process.exit(1)});

@@ -1,0 +1,8 @@
+// node zv.js zona...: vistas de los HTML por zona
+const {chromium}=require('playwright-core'),fs=require('fs');const VV=JSON.parse(fs.readFileSync('/tmp/vistas.json'));
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+for(const id of process.argv.slice(2)){const p=await(await b.newContext({viewport:{width:1000,height:625},offline:true})).newPage();p.on('pageerror',e=>console.log('ERR',id,e.message));p.on('console',m=>['error','warning'].includes(m.type())&&!/GPU stall|ReadPixels/.test(m.text())&&console.log('C',id,m.text().slice(0,300)));p.on('request',r=>/^https?:/.test(r.url())&&console.log('EXTERNA',r.url()));
+await p.addInitScript(()=>{window.__parado=true});let t=Date.now();await p.goto('file:///root/w/out/v11/descarga/'+id+'.html');await p.waitForFunction(()=>window.__app,null,{timeout:80000});console.log(id,'carga',Date.now()-t);
+await p.addStyleTag({content:'#panel,#tiempo,#ficha,header,#siente,#mando,#carga{visibility:hidden!important}'});
+for(const [n,x,y,z,tx,ty,tz] of VV[id]){if(process.env.SOLO&&!process.env.SOLO.split(",").includes(n))continue;await p.evaluate(([x,y,z,tx,ty,tz])=>{const A=__app,c=A.cam,al=(X,Z)=>A.Z.z[A.Z.cel(X,-Z)]-A.D.z0,pie=y<20;c.position.set(x,pie||y<100?al(x,z)+y:y,z);A.orb.target.set(tx,al(tx,tz)+ty,tz);c.fov=pie?62:50;c.updateProjectionMatrix();c.lookAt(A.orb.target);c.updateMatrixWorld();A.marca(true);A.pintaEscena()},[x,y,z,tx,ty,tz]);await p.screenshot({path:`../shot/z_${id}_${n}.jpg`,type:'jpeg',quality:90})}
+await p.close()}await b.close()})().catch(e=>{console.log('FALLO',e.message);process.exit(1)});
