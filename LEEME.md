@@ -1,7 +1,7 @@
-# Pasea tu clima, versión 14.2: trece zonas de siete islas (28-12-2026)
+# Pasea tu clima, versión 15: trece zonas de siete islas (28-12-2026)
 
-Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 14.2: grupo PENSARes (ULL).
-Las versiones 10.2, 11, 12, 13, 13.1, 13.2, 14 y 14.1 se conservan aparte, completas.
+Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 15: grupo PENSARes (ULL).
+Las versiones 10.2, 11, 12, 13, 13.1, 13.2, 14, 14.1 y 14.2 se conservan aparte, completas.
 
 ## Cómo se abre
 Descomprime la carpeta y abre `index.html` con doble clic. No usa internet, salvo el botón que abre Google Street View en otra pestaña.
@@ -25,7 +25,16 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 
 Las palmeras son mínimos: puede faltar alguna.
 
-## Qué cambia respecto a la 14.1
+## Qué cambia respecto a la 14.2: rutas de A a B
+- Pestaña «Ruta»: se marcan salida y llegada en el mapa, o se escribe una calle o un lugar. Salen el camino más rápido y el más fresco, con minutos, metros, sombra, calor sentido a lo largo del recorrido y calor acumulado (grados de UTCI por encima de 26 °C, sumados minuto a minuto). Se eligen el paso y el rodeo máximo.
+- «Comparar horas de salida»: el mismo trayecto de 8 a 21 h, con la mejor y la peor hora.
+- «Dónde falta sombra»: los tramos seguidos al sol que más calor suman. Si se ponen árboles o toldos, la ruta se vuelve a calcular y enseña el antes y el después.
+- «Recorrerlo»: la cámara sigue el camino, acelerada, con el calor de la hora a la que se pasa por cada punto.
+- La red sale de las calzadas y aceras de la cartografía y de las vías de OpenStreetMap (ODbL), en celdas de 2 m. No usa autopistas, túneles ni accesos privados, y prefiere aceras y pasos. Donde no hay acera cartografiada, el borde de la calle hace de acera.
+- Límites: solo dentro de cada zona de 1,6 km; no cuenta semáforos, obras ni accesibilidad; en puentes y viaductos el nivel es aproximado; hay sendas sueltas que no conectan con el resto y no se usan. Valores de modelo, sin validar en la calle.
+- Contraste en Santa Cruz: en 40 trayectos al azar, la distancia es, en la mediana, un 9 % menor que por los ejes de OpenStreetMap, porque se puede cruzar y acortar por las esquinas.
+
+## Qué cambió en la 14.2 respecto a la 14.1
 - Árboles: en las once zonas que faltaban se dibujan donde la ortofoto enseña su copa. De 52.318 árboles de esas zonas, 3.874 no tienen copa visible y ya no se dibujan (en la muestra revisada a ojo eran casi todos tejados, coches, farolas o muros). Alguno en sombra o sin hojas puede faltar, y quedan algunos falsos sobre cubiertas o pistas verdes. En Puerto del Rosario solo cambian 5. El cálculo sigue con los medidos por el LiDAR.
 - Azoteas planas: cada parte queda a un solo nivel y los saltos son paredes verticales, en vez de rampas onduladas. El contorno de esos saltos es aproximado y puede verse quebrado. Los tejados de teja, las casas antiguas y las naves grandes no cambian.
 
@@ -94,12 +103,13 @@ Seis zonas tienen un clima menos seguro, porque su estación está lejos, a otra
 Sin validar con medidas a pie de calle.
 
 ## Cálculos
-No cambian. En las siete zonas anteriores, los mapas de calor son idénticos a los de la 10.2 (en la 14.2 se ha comprobado que las trece zonas dan lo mismo que la 13.2).
+No cambian. En las siete zonas anteriores, los mapas de calor son idénticos a los de la 10.2 (en la 15 se ha comprobado que las trece zonas dan lo mismo que la 13.2).
 
 ## Comprobado
+- Rutas: 40 trayectos al azar por zona, todos con camino, y una ruta completa por zona en el navegador (dibujo, 14 horas de salida y recorrido), sin errores.
 - El paseo empieza en el punto marcado: 30 clics por zona sobre el mapa, a pie y desde lo alto. Todos los puntos de calle o suelo, a menos de 0,5 m; los de edificio o mar, en la calle más cercana.
 - «Anotar fachada»: guardar, volver a dibujar y conservar la nota al recargar.
 - Índice, orden, enlaces, selector y vista de móvil. Probada solo en Chrome. No se ha medido la fluidez en un equipo real.
 
 ## Rehacer
-`codigo/`: por zona, `prep.sh` (datos), `calle_zona.py` (plantas, muros y fachadas), `fichas_zona.py` (Juan de Miranda), `tejas_zona.py` (tejados), `copas_zona.py` (sitio de los árboles), `vias_zona.py` (nombres de calle) y, al final, `miranda_fin.py` (retoques de Juan de Miranda), `todo_zona.sh` (suelo, pasos, árboles, imagen y paquete); `palm_cand.py` y `palm_clas.py` para las palmeras; `monta11.sh` monta el índice y los HTML. `calle_zona.py` necesita la tabla de plantas del Catastro, que está en el corpus y no se incluye aquí.
+`codigo/`: por zona, `prep.sh` (datos), `calle_zona.py` (plantas, muros y fachadas), `fichas_zona.py` (Juan de Miranda), `tejas_zona.py` (tejados), `copas_zona.py` (sitio de los árboles), `vias_zona.py` (nombres de calle), `red_zona.py` (red a pie) y, al final, `miranda_fin.py` (retoques de Juan de Miranda), `todo_zona.sh` (suelo, pasos, árboles, imagen y paquete); `palm_cand.py` y `palm_clas.py` para las palmeras; `monta11.sh` monta el índice y los HTML. `calle_zona.py` necesita la tabla de plantas del Catastro, que está en el corpus y no se incluye aquí.
