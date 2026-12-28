@@ -1,7 +1,7 @@
-# Pasea tu clima, versión 14.1: trece zonas de siete islas (27-12-2026)
+# Pasea tu clima, versión 14.2: trece zonas de siete islas (28-12-2026)
 
-Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 14.1: grupo PENSARes (ULL).
-Las versiones 10.2, 11, 12, 13, 13.1, 13.2 y 14 se conservan aparte, completas.
+Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 14.2: grupo PENSARes (ULL).
+Las versiones 10.2, 11, 12, 13, 13.1, 13.2, 14 y 14.1 se conservan aparte, completas.
 
 ## Cómo se abre
 Descomprime la carpeta y abre `index.html` con doble clic. No usa internet, salvo el botón que abre Google Street View en otra pestaña.
@@ -25,7 +25,11 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 
 Las palmeras son mínimos: puede faltar alguna.
 
-## Qué cambia respecto a la 14
+## Qué cambia respecto a la 14.1
+- Árboles: en las once zonas que faltaban se dibujan donde la ortofoto enseña su copa. De 52.318 árboles de esas zonas, 3.874 no tienen copa visible y ya no se dibujan (en la muestra revisada a ojo eran casi todos tejados, coches, farolas o muros). Alguno en sombra o sin hojas puede faltar, y quedan algunos falsos sobre cubiertas o pistas verdes. En Puerto del Rosario solo cambian 5. El cálculo sigue con los medidos por el LiDAR.
+- Azoteas planas: cada parte queda a un solo nivel y los saltos son paredes verticales, en vez de rampas onduladas. El contorno de esos saltos es aproximado y puede verse quebrado. Los tejados de teja, las casas antiguas y las naves grandes no cambian.
+
+## Qué cambió en la 14.1 respecto a la 14
 - «Pasear desde lo alto»: la cámara ya no sube ni baja a saltos. En 10.000 fotogramas simulados por zona (7.200 en Santa Cruz de La Palma), el mayor cambio de altura es de 23 cm por fotograma. A cambio, algún edificio alto puede tapar un momento el punto; la marca se sigue viendo.
 - A pie, los nombres pintados en el suelo se repiten más.
 
@@ -90,7 +94,7 @@ Seis zonas tienen un clima menos seguro, porque su estación está lejos, a otra
 Sin validar con medidas a pie de calle.
 
 ## Cálculos
-No cambian. En las siete zonas anteriores, los mapas de calor son idénticos a los de la 10.2 (en la 14 se ha comprobado que las trece zonas dan lo mismo que la 13.2).
+No cambian. En las siete zonas anteriores, los mapas de calor son idénticos a los de la 10.2 (en la 14.2 se ha comprobado que las trece zonas dan lo mismo que la 13.2).
 
 ## Comprobado
 - El paseo empieza en el punto marcado: 30 clics por zona sobre el mapa, a pie y desde lo alto. Todos los puntos de calle o suelo, a menos de 0,5 m; los de edificio o mar, en la calle más cercana.
@@ -98,4 +102,4 @@ No cambian. En las siete zonas anteriores, los mapas de calor son idénticos a l
 - Índice, orden, enlaces, selector y vista de móvil. Probada solo en Chrome. No se ha medido la fluidez en un equipo real.
 
 ## Rehacer
-`codigo/`: por zona, `prep.sh` (datos), `calle_zona.py` (plantas, muros y fachadas), `fichas_zona.py` (Juan de Miranda), `tejas_zona.py` (tejados), `copas_zona.py` (sitio de los árboles, en las dos zonas de Santa Cruz), `vias_zona.py` (nombres de calle) y, al final, `miranda_fin.py` (retoques de Juan de Miranda), `todo_zona.sh` (suelo, pasos, árboles, imagen y paquete); `palm_cand.py` y `palm_clas.py` para las palmeras; `monta11.sh` monta el índice y los HTML. `calle_zona.py` necesita la tabla de plantas del Catastro, que está en el corpus y no se incluye aquí.
+`codigo/`: por zona, `prep.sh` (datos), `calle_zona.py` (plantas, muros y fachadas), `fichas_zona.py` (Juan de Miranda), `tejas_zona.py` (tejados), `copas_zona.py` (sitio de los árboles), `vias_zona.py` (nombres de calle) y, al final, `miranda_fin.py` (retoques de Juan de Miranda), `todo_zona.sh` (suelo, pasos, árboles, imagen y paquete); `palm_cand.py` y `palm_clas.py` para las palmeras; `monta11.sh` monta el índice y los HTML. `calle_zona.py` necesita la tabla de plantas del Catastro, que está en el corpus y no se incluye aquí.

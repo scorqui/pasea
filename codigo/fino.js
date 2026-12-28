@@ -54,6 +54,20 @@ const CAL=['#f4f1ea','#efece4','#f6f4ef','#e9e6de'];
 const deFoto=(h,min=.27,gris=.12,osc=.5)=>{const c=new T.Color(h),l=c.r*.3+c.g*.59+c.b*.11;c.lerp(new T.Color(l,l,l),l<min?osc:gris);return l<min?c.multiplyScalar(min/Math.max(l,.01)):c};
 export const colorPared=(e,k)=>{if(e.fa&&e.fa.c)return deFoto(e.fa.c,e.fa.os?.2:.31,.2,.25);const P=az(k+9)<BLANCO?CAL:PARED[estilo(e)];return new T.Color(P[az(k+3)*P.length|0]).multiplyScalar(.9+.12*az(k))};
 // Azoteas: los puntos medidos se llevan al nivel llano dominante más cercano, para que no salgan onduladas. Las cubiertas inclinadas antiguas se dejan como están.
+// Azoteas planas a escalones: cada triángulo queda a un solo nivel y los saltos se cierran con paredes verticales, en vez de rampas.
+// tapa=los edificios con tejado de teja o casa antigua, que conservan sus aguas. Devuelve la malla nueva y la altura de cada borde para los muros
+export function escalones(ps,uv,id,ce,B,tapa){const P=[],U=[],C=[],I=[],bor=new Map(),n0=ce.length,K=1e7;let nn=n0;
+  B.forEach((e,k)=>{if(tapa.has(k)||e[11]<6||estilo(e)===0||e[7]>=2500&&e[9]!=='v')return;const E=new Map(),N=new Map(),t0=e[12],m=e[13],A=new Map(),V=[],lar=(a,b)=>Math.hypot(ps[a*3]-ps[b*3],ps[a*3+2]-ps[b*3+2]);let H=[];
+    for(let t=0;t<m;t++){const v=[0,1,2].map(c=>id[(t0+t)*3+c]),o=v.map(i=>ps[i*3+1]).sort((a,b)=>a-b);H.push(o[1]-o[0]<.06?o[0]:o[2]-o[1]<.06?o[2]:o[1]);V.push([]);
+      for(let c=0;c<3;c++){const a=v[c],b=v[(c+1)%3],q=a<b?a*K+b:b*K+a,w=A.get(q);if(w==null)A.set(q,t);else{const l=lar(a,b);V[t].push([w,l]);V[w].push([t,l])}}}
+    // cada triángulo toma el nivel que domina en su contorno: quita dientes de sierra y picos sueltos
+    for(let r=0;r<6;r++){let n=0;H=H.map((h,t)=>{let tot=0;const W=[];for(const[u,l]of V[t]){tot+=l;const g=W.find(g=>Math.abs(g[0]-H[u])<.03);if(g)g[1]+=l;else W.push([H[u],l])}W.sort((a,b)=>b[1]-a[1]);if(W[0]&&Math.abs(W[0][0]-h)>.03&&W[0][1]>tot*.52&&(t+r)%2){n++;return W[0][0]}return h});if(!n&&r)break}
+    for(let t=t0;t<t0+m;t++){const v=[id[t*3],id[t*3+1],id[t*3+2]],y=v.map(i=>ps[i*3+1]),L=H[t-t0];
+      for(let c=0;c<3;c++){const a=v[c],b=v[(c+1)%3],q=a<b?a*K+b:b*K+a,w=E.get(q);if(w)w.push(L);else E.set(q,[L])}
+      for(let c=0;c<3;c++)if(Math.abs(y[c]-L)>.03){const q=v[c]+'|'+L.toFixed(2);let j=N.get(q);if(j==null){j=nn++;N.set(q,j);P.push(ps[v[c]*3],L,ps[v[c]*3+2]);U.push(uv[v[c]*2],uv[v[c]*2+1]);C.push(k)}id[t*3+c]=j}}
+    for(const[q,w]of E){if(w.length===1){bor.set(q,w[0]);continue}const d=w[1]-w[0];if(Math.abs(d)<.03)continue;const a=Math.floor(q/K),b=q%K,lo=Math.min(w[0],w[1]),hi=Math.max(w[0],w[1]);for(const[i,h]of[[a,lo],[b,lo],[b,hi],[a,hi]]){P.push(ps[i*3],h,ps[i*3+2]);U.push((uv[a*2]+uv[b*2])/2,(uv[a*2+1]+uv[b*2+1])/2);C.push(k)}I.push(nn,nn+1,nn+2,nn,nn+2,nn+3);nn+=4}});
+  const j=(A,V,Q)=>{const r=new A(V.length+Q.length);r.set(V);r.set(Q,V.length);return r};
+  return{ps:j(Float32Array,ps,P),uv:j(Float32Array,uv,U),id:j(Uint32Array,id,I),ce:j(Uint16Array,ce,C),alto:(a,b,s)=>{const h=bor.get(a<b?a*K+b:b*K+a);return h==null?s:h}}}
 export function azoteas(ps,B){for(const e of B){const o=e[10],n=e[11];if(n<6)continue;
   // casa antigua: conserva sus aguas, pero sin puntos que en realidad son de la torre de al lado
   if(estilo(e)===0&&e[1]<9){const Y=Array.from({length:n},(_,i)=>ps[(o+i)*3+1]).sort((a,b)=>a-b),q=Y[n*.4|0],t=q+2.8;for(let i=o;i<o+n;i++)if(ps[i*3+1]>t)ps[i*3+1]=q+.6;continue}
