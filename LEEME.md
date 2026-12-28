@@ -1,7 +1,7 @@
-# Pasea tu clima, versión 15: trece zonas de siete islas (28-12-2026)
+# Pasea tu clima, versión 15.1: trece zonas de siete islas (28-12-2026)
 
-Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 15: grupo PENSARes (ULL).
-Las versiones 10.2, 11, 12, 13, 13.1, 13.2, 14, 14.1 y 14.2 se conservan aparte, completas.
+Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 15.1: grupo PENSARes (ULL).
+Las versiones 10.2, 11, 12, 13, 13.1, 13.2, 14, 14.1, 14.2 y 15 se conservan aparte, completas.
 
 ## Cómo se abre
 Descomprime la carpeta y abre `index.html` con doble clic. No usa internet, salvo el botón que abre Google Street View en otra pestaña.
@@ -24,6 +24,14 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 | Arrecife | `arrecife.html` | 277 | 8,8 |
 
 Las palmeras son mínimos: puede faltar alguna.
+
+## Qué cambia respecto a la 15
+- Las rutas ya no saltan entre un puente y la calle de debajo: a un puente solo se entra por sus extremos y a su altura.
+- Las rutas ya no atraviesan edificios. Donde el eje de la vía en el mapa roza una casa, se va por el lado libre; pueden quedar roces de unos metros donde mapa y edificio no casan.
+- «El más rápido» nunca sale más lento que «el más fresco».
+- Subidas, bajadas y minutos usan el perfil del camino suavizado en 12 m, porque el relieve de 2 m mete escalones que no están en la calle.
+- El botón «En el mapa» ya no se apaga al pulsarlo dos veces.
+- Comprobado con 150 trayectos al azar en cada zona (pruebas/r7_.mjs). El cálculo del calor no cambia.
 
 ## Qué cambia respecto a la 14.2: rutas de A a B
 - Pestaña «Ruta»: se marcan salida y llegada en el mapa, o se escribe una calle o un lugar. Salen el camino más rápido y el más fresco, con minutos, metros, sombra, calor sentido a lo largo del recorrido y calor acumulado (grados de UTCI por encima de 26 °C, sumados minuto a minuto). Se eligen el paso y el rodeo máximo.
