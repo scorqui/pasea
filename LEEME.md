@@ -26,7 +26,7 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 Las palmeras son mínimos: puede faltar alguna.
 
 ## Dónde hace falta sombra primero
-`sombra/index.html`: diez tramos de calle por zona, según los trayectos a pie al centro de salud, al colegio y, en Tenerife, a guagua y tranvía. Son valores de modelo, sin medir en la calle.
+`sombra/index.html`: diez tramos de calle por zona, según los trayectos a pie al centro de salud, al colegio y, en Tenerife, a guagua y tranvía. En cada tramo se prueban árboles, toldos, pérgolas o pavimento claro y se ve cuánto baja el calor. Son valores de modelo, sin medir en la calle.
 
 ## Qué cambia respecto a la 15
 - Las rutas ya no saltan entre un puente y la calle de debajo: a un puente solo se entra por sus extremos y a su altura.
