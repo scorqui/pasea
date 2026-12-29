@@ -1,34 +1,70 @@
-# Pasea tu clima, versión 15.1: trece zonas de siete islas (28-12-2026)
+# Pasea tu clima, versión 16: veinticinco zonas de siete islas (29-12-2026)
 
-Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 15.1: grupo PENSARes (ULL).
-Las versiones 10.2, 11, 12, 13, 13.1, 13.2, 14, 14.1, 14.2 y 15 se conservan aparte, completas.
+Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 16: grupo PENSARes (ULL).
+Las versiones anteriores se conservan aparte, completas.
 
 ## Cómo se abre
 Descomprime la carpeta y abre `index.html` con doble clic. No usa internet, salvo el botón que abre Google Street View en otra pestaña.
-Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra tienen que estar en la misma carpeta y con estos nombres.
+Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra tienen que estar en la misma carpeta y con estos nombres. `zonas_lista.js` es la lista de zonas: al añadir otra basta con cambiar ese archivo.
 
-| Zona | Archivo | Palmeras reconocidas | Muros de jardín, km |
-|---|---|---|---|
-| Valverde | `valverde.html` | 70 | 1,4 |
-| Los Llanos de Aridane | `losllanos.html` | 79 | 3,6 |
-| Santa Cruz de La Palma | `santacruzpalma.html` | 154 | 3,3 |
-| San Sebastián de La Gomera | `sansebastian.html` | 196 | 2,3 |
-| Los Cristianos | `cristianos.html` | 389 | 2,0 |
-| La Laguna | `laguna.html` | 330 | 4,1 |
-| La Cuesta | `cuesta.html` | 207 | 9,1 |
-| Santa Cruz, Duggi y La Salle | `santacruz.html` | 304 | 6,1 |
-| Santa Cruz, Meridiano y Cabo Llanos | `meridiano.html` | 304 | 2,3 |
-| Vecindario | `vecindario.html` | 170 | 5,6 |
-| Schamann | `schamann.html` | 304 | 6,6 |
-| Puerto del Rosario | `puertorosario.html` | 187 | 10,6 |
-| Arrecife | `arrecife.html` | 277 | 8,8 |
-
-Las palmeras son mínimos: puede faltar alguna.
+| Zona | Archivo | | Palmeras reconocidas | Muros de jardín, km |
+|---|---|---|---|---|
+| Valverde | `valverde.html` |  | 70 | 1,4 |
+| Los Llanos de Aridane centro | `losllanos.html` |  | 79 | 3,6 |
+| Santa Cruz de La Palma centro | `santacruzpalma.html` |  | 154 | 3,3 |
+| San Sebastián de La Gomera | `sansebastian.html` |  | 196 | 2,3 |
+| Arona: Los Cristianos | `cristianos.html` |  | 389 | 2,0 |
+| Puerto de la Cruz centro | `puertocruz.html` | nueva | 535 | 4,0 |
+| La Orotava centro | `orotava.html` | nueva | 287 | 6,8 |
+| La Laguna centro | `laguna.html` |  | 330 | 4,1 |
+| La Laguna: Taco | `taco.html` | nueva | 192 | 5,9 |
+| La Laguna: La Cuesta | `cuesta.html` |  | 207 | 9,1 |
+| Santa Cruz: Añaza | `anaza.html` | nueva | 241 | 3,7 |
+| Santa Cruz: Meridiano y Cabo Llanos | `meridiano.html` |  | 304 | 2,3 |
+| Santa Cruz: Duggi y La Salle | `santacruz.html` |  | 304 | 6,1 |
+| San Bartolomé de Tirajana: Playa del Inglés | `maspalomas.html` | nueva | 330 | 7,7 |
+| Arucas centro | `arucas.html` | nueva | 370 | 2,3 |
+| Santa Lucía: Vecindario | `vecindario.html` |  | 170 | 5,6 |
+| Las Palmas: Schamann | `schamann.html` |  | 304 | 6,6 |
+| Las Palmas: Risco de San Nicolás, Triana y Vegueta | `risco.html` | nueva | 280 | 3,6 |
+| Telde y Las Palmas: Jinámar | `jinamar.html` | nueva | 283 | 1,6 |
+| Telde: San Juan y San Gregorio | `telde.html` | nueva | 307 | 3,2 |
+| La Oliva: Corralejo | `corralejo.html` | nueva | 31 | 3,1 |
+| Puerto del Rosario centro | `puertorosario.html` |  | 187 | 10,6 |
+| Yaiza: Playa Blanca | `playablanca.html` | nueva | 423 | 3,7 |
+| Arrecife centro | `arrecife.html` |  | 277 | 8,8 |
+| Teguise: Costa Teguise | `costateguise.html` | nueva | 881 | 3,6 |
 
 ## Dónde hace falta sombra primero
 `sombra/index.html`: diez tramos de calle por zona, según los trayectos a pie al centro de salud, al colegio y, en Tenerife, a guagua y tranvía. En cada tramo se prueban árboles, toldos, pérgolas o pavimento claro y se ve cuánto baja el calor. Son valores de modelo, sin medir en la calle.
 
-## Qué cambia respecto a la 15
+## Qué cambia respecto a la 15.1
+- Doce zonas nuevas, pedidas por Serafin el 29-12-2026. Barrios vulnerables: Jinámar, Risco de San Nicolás, Taco y Añaza. Ciudades: Telde, Arucas, La Orotava y Puerto de la Cruz. Zonas turísticas: Playa del Inglés, Corralejo, Costa Teguise y Playa Blanca.
+- La portada se puede filtrar por isla.
+- Las trece zonas anteriores tienen los mismos datos y los mismos cálculos.
+
+## Límites de las doce zonas nuevas
+- Las palmeras se han reconocido de forma automática (probabilidad mayor de 0,6; en validación cruzada acierta el 89 % y encuentra el 86 %) y no se han revisado una a una.
+- Se han quitado a mano o por color y forma invernaderos, pistas cubiertas, torres eléctricas, focos, escolleras y obras que el LiDAR tomaba por árboles. Pueden quedar otros. Los edificios en obras o posteriores al Catastro usado no están.
+- En Risco y en Arucas quedan tres rutas de 1.800 con un roce de 11 m con un edificio.
+- El Risco se solapa en un 29 % con Schamann. Jinámar une datos de Telde y de Las Palmas.
+- Los datos sociales son de residentes: en las zonas turísticas falta la población flotante.
+
+## Clima de las doce zonas nuevas
+- Risco: C659M, Plaza de la Feria. Puerto de la Cruz: C459Z, hasta el 1-7-2026. Playa del Inglés: C639M. Playa Blanca: C019V.
+- Jinámar: C649R, Melenara, en la costa, a 6 km. Añaza: C449C, Santa Cruz, a 6 km. Arucas: C669B, a 3 km y unos 160 m más baja.
+- Taco (Santa Cruz y Los Rodeos), Telde (Melenara y Doramas) y La Orotava (Puerto de la Cruz y La Victoria): media de dos estaciones según la altitud, como La Cuesta. Es una estimación.
+- Corralejo: C019V, Playa Blanca, a 14 km, al otro lado del estrecho. Costa Teguise: C029O, aeropuerto, a 11 km; los días de más calor puede salir más cálida que la real.
+
+## Comprobado en las doce nuevas
+- 150 trayectos al azar por zona: todos con camino y ninguno con saltos de altura. Una ruta completa por zona en el navegador, con 14 horas de salida y recorrido, sin errores.
+- El paseo empieza en el punto marcado: 30 clics por zona.
+- Probado solo en Chrome.
+
+## Tablas y código
+Las tablas (xlsx, csv, parquet y gpkg) y el código de la versión 16 están en el corpus y en el disco del grupo, no aquí.
+
+## Qué cambió en la 15.1 respecto a la 15
 - Las rutas ya no saltan entre un puente y la calle de debajo: a un puente solo se entra por sus extremos y a su altura.
 - Las rutas ya no atraviesan edificios. Donde el eje de la vía en el mapa roza una casa, se va por el lado libre; pueden quedar roces de unos metros donde mapa y edificio no casan.
 - «El más rápido» nunca sale más lento que «el más fresco».
@@ -36,7 +72,7 @@ Las palmeras son mínimos: puede faltar alguna.
 - El botón «En el mapa» ya no se apaga al pulsarlo dos veces.
 - Comprobado con 150 trayectos al azar en cada zona (pruebas/r7_.mjs). El cálculo del calor no cambia.
 
-## Qué cambia respecto a la 14.2: rutas de A a B
+## Qué cambió en la 15 respecto a la 14.2: rutas de A a B
 - Pestaña «Ruta»: se marcan salida y llegada en el mapa, o se escribe una calle o un lugar. Salen el camino más rápido y el más fresco, con minutos, metros, sombra, calor sentido a lo largo del recorrido y calor acumulado (grados de UTCI por encima de 26 °C, sumados minuto a minuto). Se eligen el paso y el rodeo máximo.
 - «Comparar horas de salida»: el mismo trayecto de 8 a 21 h, con la mejor y la peor hora.
 - «Dónde falta sombra»: los tramos seguidos al sol que más calor suman. Si se ponen árboles o toldos, la ruta se vuelve a calcular y enseña el antes y el después.
@@ -104,7 +140,7 @@ Las palmeras son mínimos: puede faltar alguna.
 - Los tejados de teja de planta complicada siguen casi planos.
 - De cerca, la textura de asfalto, losas y bordillos.
 
-## Clima
+## Clima de las trece primeras zonas
 Seis zonas tienen un clima menos seguro, porque su estación está lejos, a otra altitud o le faltan datos; cada una lo explica en su apartado de método. De las nuevas:
 - Puerto del Rosario: C249I, aeropuerto, a 6,2 km.
 - Los Llanos: C117Z, Tijarafe, a 733 m, unos 390 m más alta que la zona. Es probable que Los Llanos sea más cálido.
