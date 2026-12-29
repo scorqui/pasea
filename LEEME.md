@@ -1,6 +1,6 @@
-# Pasea tu clima, versión 16: veinticinco zonas de siete islas (29-12-2026)
+# Pasea tu clima, versión 17: veintinueve zonas de siete islas (29-12-2026)
 
-Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 16: grupo PENSARes (ULL).
+Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 17: grupo PENSARes (ULL).
 Las versiones anteriores se conservan aparte, completas.
 
 ## Cómo se abre
@@ -14,55 +14,79 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 | Santa Cruz de La Palma centro | `santacruzpalma.html` |  | 154 | 3,3 |
 | San Sebastián de La Gomera | `sansebastian.html` |  | 196 | 2,3 |
 | Arona: Los Cristianos | `cristianos.html` |  | 389 | 2,0 |
-| Puerto de la Cruz centro | `puertocruz.html` | nueva | 535 | 4,0 |
-| La Orotava centro | `orotava.html` | nueva | 287 | 6,8 |
+| Puerto de la Cruz centro | `puertocruz.html` |  | 535 | 4,0 |
+| La Orotava centro | `orotava.html` |  | 287 | 6,8 |
 | La Laguna centro | `laguna.html` |  | 330 | 4,1 |
-| La Laguna: Taco | `taco.html` | nueva | 192 | 5,9 |
+| La Laguna: Taco | `taco.html` |  | 192 | 5,9 |
 | La Laguna: La Cuesta | `cuesta.html` |  | 207 | 9,1 |
-| Santa Cruz: Añaza | `anaza.html` | nueva | 241 | 3,7 |
+| Santa Cruz: Ofra y Las Delicias | `ofra.html` | nueva | 393 | 8,8 |
+| Santa Cruz: Añaza | `anaza.html` |  | 241 | 3,7 |
 | Santa Cruz: Meridiano y Cabo Llanos | `meridiano.html` |  | 304 | 2,3 |
 | Santa Cruz: Duggi y La Salle | `santacruz.html` |  | 304 | 6,1 |
-| San Bartolomé de Tirajana: Playa del Inglés | `maspalomas.html` | nueva | 330 | 7,7 |
-| Arucas centro | `arucas.html` | nueva | 370 | 2,3 |
+| Santa Cruz: El Toscal | `toscal.html` | nueva | 228 | 4,3 |
+| San Bartolomé de Tirajana: Playa del Inglés | `maspalomas.html` |  | 330 | 7,7 |
+| Arucas centro | `arucas.html` |  | 370 | 2,3 |
 | Santa Lucía: Vecindario | `vecindario.html` |  | 170 | 5,6 |
+| Las Palmas: Alcaravaneras, Puerto y Guanarteme | `alcaravaneras.html` | nueva | 144 | 5,4 |
 | Las Palmas: Schamann | `schamann.html` |  | 304 | 6,6 |
-| Las Palmas: Risco de San Nicolás, Triana y Vegueta | `risco.html` | nueva | 280 | 3,6 |
-| Telde y Las Palmas: Jinámar | `jinamar.html` | nueva | 283 | 1,6 |
-| Telde: San Juan y San Gregorio | `telde.html` | nueva | 307 | 3,2 |
-| La Oliva: Corralejo | `corralejo.html` | nueva | 31 | 3,1 |
+| Las Palmas: La Isleta | `isleta.html` | nueva | 77 | 4,4 |
+| Las Palmas: Risco de San Nicolás, Triana y Vegueta | `risco.html` |  | 280 | 3,6 |
+| Telde y Las Palmas: Jinámar | `jinamar.html` |  | 283 | 1,6 |
+| Telde: San Juan y San Gregorio | `telde.html` |  | 307 | 3,2 |
+| La Oliva: Corralejo | `corralejo.html` |  | 31 | 3,1 |
 | Puerto del Rosario centro | `puertorosario.html` |  | 187 | 10,6 |
-| Yaiza: Playa Blanca | `playablanca.html` | nueva | 423 | 3,7 |
+| Yaiza: Playa Blanca | `playablanca.html` |  | 423 | 3,7 |
 | Arrecife centro | `arrecife.html` |  | 277 | 8,8 |
-| Teguise: Costa Teguise | `costateguise.html` | nueva | 881 | 3,6 |
+| Teguise: Costa Teguise | `costateguise.html` |  | 881 | 3,6 |
 
 ## Dónde hace falta sombra primero
 `sombra/index.html`: diez tramos de calle por zona, según los trayectos a pie al centro de salud, al colegio y, en Tenerife, a guagua y tranvía. En cada tramo se prueban árboles, toldos, pérgolas o pavimento claro y se ve cuánto baja el calor. Son valores de modelo, sin medir en la calle.
 
-## Qué cambia respecto a la 15.1
+## Qué cambia respecto a la 16
+- Cuatro zonas nuevas, pedidas por Serafin el 29-12-2026: Alcaravaneras, Puerto y Guanarteme, y La Isleta, en Las Palmas; Ofra y Las Delicias, y El Toscal, en Santa Cruz.
+- Las veinticinco zonas anteriores son los mismos archivos de la versión 16, sin tocar, y por eso su cabecera dice «versión 16». Su lista de zonas ya incluye las nuevas.
+
+## Límites de las cuatro zonas nuevas
+- Las palmeras se han reconocido de forma automática (probabilidad mayor de 0,6) y no se han revisado una a una.
+- Se han quitado a mano o por color y forma los barcos, grúas, contenedores, pistas cubiertas y focos que el LiDAR tomaba por árboles. Pueden quedar otros.
+- Ofra comparte el 14 % de su recuadro con La Cuesta y el 4 % con Duggi. El Toscal comparte el 4,5 % con Duggi.
+- Los datos sociales son de residentes: en Las Canteras y el Puerto falta la población flotante.
+
+## Clima de las cuatro zonas nuevas
+- Alcaravaneras y La Isleta: C659M, Plaza de la Feria (15 m), a 2,7 y 4,2 km. No hay estación con datos diarios en el Puerto de La Luz. De junio a septiembre la máxima de la estación es 1,5 °C más alta que la referencia a 1 km (1990-2019), así que pueden salir algo más calurosas de lo real, sobre todo cerca de Las Canteras. En La Isleta el viento real puede ser mayor.
+- El Toscal: C449C, Santa Cruz (35 m), a 1,2 km.
+- Ofra: media de Santa Cruz (73 %) y Los Rodeos (27 %) según la altitud, como La Cuesta. Es una estimación.
+
+## Comprobado en las cuatro nuevas
+- 150 trayectos al azar por zona: todos con camino, sin saltos de altura y sin cruzar edificios. Una ruta completa por zona en el navegador, con horas de salida y recorrido, sin errores.
+- El paseo empieza en el punto marcado: 29 puntos por zona, ninguno fuera de sitio.
+- La portada, el filtro por isla, el selector y el salto desde un archivo de la versión 16 a una zona nueva. Probado solo en Chrome.
+
+## Tablas y código
+Las tablas (xlsx, csv, parquet y gpkg) y el código de la versión 17 están en el corpus y en el disco del grupo, no aquí.
+
+## Qué cambió en la 16 respecto a la 15.1
 - Doce zonas nuevas, pedidas por Serafin el 29-12-2026. Barrios vulnerables: Jinámar, Risco de San Nicolás, Taco y Añaza. Ciudades: Telde, Arucas, La Orotava y Puerto de la Cruz. Zonas turísticas: Playa del Inglés, Corralejo, Costa Teguise y Playa Blanca.
 - La portada se puede filtrar por isla.
 - Las trece zonas anteriores tienen los mismos datos y los mismos cálculos.
 
-## Límites de las doce zonas nuevas
+## Límites de las doce zonas de la versión 16
 - Las palmeras se han reconocido de forma automática (probabilidad mayor de 0,6; en validación cruzada acierta el 89 % y encuentra el 86 %) y no se han revisado una a una.
 - Se han quitado a mano o por color y forma invernaderos, pistas cubiertas, torres eléctricas, focos, escolleras y obras que el LiDAR tomaba por árboles. Pueden quedar otros. Los edificios en obras o posteriores al Catastro usado no están.
 - En Risco y en Arucas quedan tres rutas de 1.800 con un roce de 11 m con un edificio.
 - El Risco se solapa en un 29 % con Schamann. Jinámar une datos de Telde y de Las Palmas.
 - Los datos sociales son de residentes: en las zonas turísticas falta la población flotante.
 
-## Clima de las doce zonas nuevas
+## Clima de las doce zonas de la versión 16
 - Risco: C659M, Plaza de la Feria. Puerto de la Cruz: C459Z, hasta el 1-7-2026. Playa del Inglés: C639M. Playa Blanca: C019V.
 - Jinámar: C649R, Melenara, en la costa, a 6 km. Añaza: C449C, Santa Cruz, a 6 km. Arucas: C669B, a 3 km y unos 160 m más baja.
 - Taco (Santa Cruz y Los Rodeos), Telde (Melenara y Doramas) y La Orotava (Puerto de la Cruz y La Victoria): media de dos estaciones según la altitud, como La Cuesta. Es una estimación.
 - Corralejo: C019V, Playa Blanca, a 14 km, al otro lado del estrecho. Costa Teguise: C029O, aeropuerto, a 11 km; los días de más calor puede salir más cálida que la real.
 
-## Comprobado en las doce nuevas
+## Comprobado en las doce zonas de la versión 16
 - 150 trayectos al azar por zona: todos con camino y ninguno con saltos de altura. Una ruta completa por zona en el navegador, con 14 horas de salida y recorrido, sin errores.
 - El paseo empieza en el punto marcado: 30 clics por zona.
 - Probado solo en Chrome.
-
-## Tablas y código
-Las tablas (xlsx, csv, parquet y gpkg) y el código de la versión 16 están en el corpus y en el disco del grupo, no aquí.
 
 ## Qué cambió en la 15.1 respecto a la 15
 - Las rutas ya no saltan entre un puente y la calle de debajo: a un puente solo se entra por sus extremos y a su altura.
