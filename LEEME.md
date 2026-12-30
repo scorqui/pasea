@@ -1,6 +1,6 @@
-# Pasea tu clima, versión 18: veintinueve zonas de siete islas (30-12-2026)
+# Pasea tu clima, versión 19: veintinueve zonas de siete islas (30-12-2026)
 
-Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 18: grupo PENSARes (ULL).
+Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 19: grupo PENSARes (ULL).
 Las versiones anteriores se conservan aparte, completas.
 
 ## Cómo se abre
@@ -42,7 +42,23 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 ## Dónde hace falta sombra primero
 `sombra/index.html`: diez tramos de calle por zona, según los trayectos a pie al centro de salud, al colegio y, en Tenerife, a guagua y tranvía. En cada tramo se prueban árboles, toldos, pérgolas o pavimento claro y se ve cuánto baja el calor. Son valores de modelo, sin medir en la calle.
 
-## Qué cambia respecto a la 17
+## Qué cambia respecto a la 18
+- Edificios corregidos en las 29 zonas. Al dividir cada edificio en cuerpos, la parte baja pegada a una torre se tomaba por un patio y se borraba, así que algunas casas salían planas. Era un fallo del proceso, no del LiDAR.
+- Añadidos 2.516 cuerpos de edificio (511.010 m²): 1.749 con el contorno del Catastro y 767 con el borde medido en el LiDAR.
+- Quitados 169 que en realidad eran aparcamiento, patio o solar, y recortados 219, donde el LiDAR mide suelo. En total, 134.238 m². Donde dos zonas se solapan, un edificio puede contarse dos veces.
+- Recolocados 269 edificios o grupos de casas que el Catastro sitúa entre 3 y 7 m fuera de su sitio, sobre todo en La Cuesta y Puerto de la Cruz. Van ahora donde los mide el LiDAR.
+- Se han rehecho con ello sombra, calor, árboles, fachadas y red a pie. El método de cálculo no cambia.
+- Comprobado: las 29 zonas abren sin errores en Chrome, y 150 trayectos al azar por zona tienen todos camino. Quedan cinco roces con edificios y dos sitios con salto de altura (La Cuesta y Schamann).
+- Lista completa con coordenadas: (en el corpus) CAN_pasea_edificios_corregidos_29zonas_v1_20261230. Resultados por zona, antes y después: (en el corpus) CAN_pasea_tu_clima_29zonas_v19_20261230.
+
+## Lo que puede seguir mal en los edificios
+- Se han revisado a ojo las manchas de unos 60 m² o más. Las piezas menores pueden faltar.
+- Los desplazamientos del Catastro solo se corrigen en edificios sueltos o manzanas completas y a partir de unos 3 m. Dentro de manzanas grandes puede haber casas corridas.
+- El LiDAR tiene fecha: lo construido o derribado después del vuelo no está bien.
+- Puentes, pasos inferiores y carreteras hundidas (Jinámar, Meridiano, La Laguna) tienen el nivel del suelo aproximado.
+- No se dibujan invernaderos (Arucas, Vecindario), depósitos abiertos ni las tuberías de la refinería.
+
+## Qué cambió en la 18 respecto a la 17
 - Solo el aspecto: logo de Pensares, colores, letras y cabecera de los portales del grupo, en el índice y en las 29 zonas. El índice tiene tema claro y oscuro.
 - No cambian los datos, el cálculo del calor ni las rutas. Todas las zonas dicen ya «versión 18».
 - La sombra calculada se ha comparado con la de las fotos aéreas: ver `contraste_sombra_ortofoto_v1`.
