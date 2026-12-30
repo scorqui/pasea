@@ -1,6 +1,6 @@
-# Pasea tu clima, versión 17: veintinueve zonas de siete islas (29-12-2026)
+# Pasea tu clima, versión 18: veintinueve zonas de siete islas (30-12-2026)
 
-Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 17: grupo PENSARes (ULL).
+Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 18: grupo PENSARes (ULL).
 Las versiones anteriores se conservan aparte, completas.
 
 ## Cómo se abre
@@ -42,9 +42,15 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 ## Dónde hace falta sombra primero
 `sombra/index.html`: diez tramos de calle por zona, según los trayectos a pie al centro de salud, al colegio y, en Tenerife, a guagua y tranvía. En cada tramo se prueban árboles, toldos, pérgolas o pavimento claro y se ve cuánto baja el calor. Son valores de modelo, sin medir en la calle.
 
-## Qué cambia respecto a la 16
+## Qué cambia respecto a la 17
+- Solo el aspecto: logo de Pensares, colores, letras y cabecera de los portales del grupo, en el índice y en las 29 zonas. El índice tiene tema claro y oscuro.
+- No cambian los datos, el cálculo del calor ni las rutas. Todas las zonas dicen ya «versión 18».
+- La sombra calculada se ha comparado con la de las fotos aéreas: ver `contraste_sombra_ortofoto_v1`.
+- Comprobado: las 29 zonas abren sin errores en Chrome con el diseño nuevo; el índice, en ordenador y móvil.
+
+## Qué cambió en la 17 respecto a la 16
 - Cuatro zonas nuevas, pedidas por Serafin el 29-12-2026: Alcaravaneras, Puerto y Guanarteme, y La Isleta, en Las Palmas; Ofra y Las Delicias, y El Toscal, en Santa Cruz.
-- Las veinticinco zonas anteriores son los mismos archivos de la versión 16, sin tocar, y por eso su cabecera dice «versión 16». Su lista de zonas ya incluye las nuevas.
+- Las veinticinco zonas anteriores no cambiaron de datos.
 
 ## Límites de las cuatro zonas nuevas
 - Las palmeras se han reconocido de forma automática (probabilidad mayor de 0,6) y no se han revisado una a una.
@@ -63,7 +69,7 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 - La portada, el filtro por isla, el selector y el salto desde un archivo de la versión 16 a una zona nueva. Probado solo en Chrome.
 
 ## Tablas y código
-Las tablas (xlsx, csv, parquet y gpkg) y el código de la versión 17 están en el corpus y en el disco del grupo, no aquí.
+Las tablas (xlsx, csv, parquet y gpkg) y el código están en el corpus y en el disco del grupo, no aquí.
 
 ## Qué cambió en la 16 respecto a la 15.1
 - Doce zonas nuevas, pedidas por Serafin el 29-12-2026. Barrios vulnerables: Jinámar, Risco de San Nicolás, Taco y Añaza. Ciudades: Telde, Arucas, La Orotava y Puerto de la Cruz. Zonas turísticas: Playa del Inglés, Corralejo, Costa Teguise y Playa Blanca.
