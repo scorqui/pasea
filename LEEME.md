@@ -1,6 +1,6 @@
-# Pasea tu clima, versión 19: veintinueve zonas de siete islas (30-12-2026)
+# Pasea tu clima, versión 20: veintinueve zonas de siete islas (30-12-2026)
 
-Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 19: grupo PENSARes (ULL).
+Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 20: grupo PENSARes (ULL).
 Las versiones anteriores se conservan aparte, completas.
 
 ## Cómo se abre
@@ -42,21 +42,35 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 ## Dónde hace falta sombra primero
 `sombra/index.html`: diez tramos de calle por zona, según los trayectos a pie al centro de salud, al colegio y, en Tenerife, a guagua y tranvía. En cada tramo se prueban árboles, toldos, pérgolas o pavimento claro y se ve cuánto baja el calor. Son valores de modelo, sin medir en la calle.
 
-## Qué cambia respecto a la 18
+## Qué cambia respecto a la 19
+- Quitados 1.001 cuerpos (56.347 m²) que eran jardín, árboles, piscina, patio o suelo. El Catastro los incluye en la ficha del edificio, casi siempre con cero plantas, y se dibujaban como un bloque. De ellos, 705 salieron de mirar en la foto 3.894 cuerpos sospechosos y de repasar 211 de los añadidos, entre ellos varios árboles que la versión 19 había dibujado por error como edificio. Ejemplo: la glorieta del edificio central de la ULL, en La Laguna.
+- Corregida la altura de 1.386 cuerpos bajos o pequeños que se dibujaban con la altura del edificio entero.
+- Añadidos 589 edificios o partes (121.770 m²) que faltaban, elegidos al mirar 1.262 sitios sobre la ortofoto. La búsqueda de la versión 19 los había dejado fuera.
+- La escalinata del edificio central de la ULL se dibuja como escalera, con el contorno del Catastro adaptado y las cotas del LiDAR. El número de peldaños es aproximado.
+- Rehechos sombra, calor, árboles, fachadas y red a pie. El método de cálculo no cambia. La escalinata se ve, pero no cuenta como obstáculo en el cálculo.
+- Error que queda, medido con 420 edificios al azar de la versión entregada, mirados uno a uno en la ortofoto: 6 no son un edificio en la foto (1,4 %; el valor real está entre el 0,5 y el 3,1 %, con un 95 % de confianza) y otros 4 son dudosos. En cuatro de los seis, el LiDAR sí mide un cuerpo alto: pueden ser derribos u obras entre los dos vuelos. Las muestras de las pasadas anteriores dieron 2,4 % (6 de 252), 1,8 % (6 de 336) y 1,4 % (6 de 420).
+- En la misma muestra, la altura dibujada está a menos de 2 m del LiDAR en 398 de 420 y a menos de 4 m en 414. No es una prueba independiente: las alturas salen de ese mismo LiDAR.
+- La muestra no dice cuántos edificios faltan, solo cuántos sobran.
+- Lista completa: (en el corpus) CAN_pasea_edificios_corregidos_29zonas_v2_20261230 (versiones 19 y 20). Zonas, antes y después: (en el corpus) CAN_pasea_tu_clima_29zonas_v20_20261230.
+
+## Lo que puede seguir mal en los edificios
+- Pueden faltar piezas de menos de unos 50 m², y edificios en la franja de 15 m del borde de cada zona.
+- En diez sitios el LiDAR mide un edificio y la foto enseña un solar. Se dejan como en la foto: no sabemos cuál es más reciente.
+- Los desplazamientos del Catastro solo se corrigen en edificios sueltos o manzanas completas y a partir de unos 3 m. El LiDAR está corrido entre 1 y 2 m respecto al Catastro, así que algún bloque recolocado en la 19 puede estar movido de más en esa medida.
+- Donde el LiDAR no da altura, se ponen 3,2 m por planta del Catastro.
+- Ventanas, balcones y colores de fachada son genéricos, salvo en las calles trabajadas con foto.
+- Otras escalinatas, rampas y porches no se dibujan.
+- Puentes, pasos inferiores y carreteras hundidas (Jinámar, Meridiano, La Laguna) tienen el nivel del suelo aproximado.
+- No se dibujan invernaderos (Arucas, Vecindario), contenedores ni las tuberías de la refinería.
+
+## Qué cambió en la 19 respecto a la 18
 - Edificios corregidos en las 29 zonas. Al dividir cada edificio en cuerpos, la parte baja pegada a una torre se tomaba por un patio y se borraba, así que algunas casas salían planas. Era un fallo del proceso, no del LiDAR.
 - Añadidos 2.516 cuerpos de edificio (511.010 m²): 1.749 con el contorno del Catastro y 767 con el borde medido en el LiDAR.
 - Quitados 169 que en realidad eran aparcamiento, patio o solar, y recortados 219, donde el LiDAR mide suelo. En total, 134.238 m². Donde dos zonas se solapan, un edificio puede contarse dos veces.
 - Recolocados 269 edificios o grupos de casas que el Catastro sitúa entre 3 y 7 m fuera de su sitio, sobre todo en La Cuesta y Puerto de la Cruz. Van ahora donde los mide el LiDAR.
 - Se han rehecho con ello sombra, calor, árboles, fachadas y red a pie. El método de cálculo no cambia.
 - Comprobado: las 29 zonas abren sin errores en Chrome, y 150 trayectos al azar por zona tienen todos camino. Quedan cinco roces con edificios y dos sitios con salto de altura (La Cuesta y Schamann).
-- Lista completa con coordenadas: (en el corpus) CAN_pasea_edificios_corregidos_29zonas_v1_20261230. Resultados por zona, antes y después: (en el corpus) CAN_pasea_tu_clima_29zonas_v19_20261230.
-
-## Lo que puede seguir mal en los edificios
-- Se han revisado a ojo las manchas de unos 60 m² o más. Las piezas menores pueden faltar.
-- Los desplazamientos del Catastro solo se corrigen en edificios sueltos o manzanas completas y a partir de unos 3 m. Dentro de manzanas grandes puede haber casas corridas.
-- El LiDAR tiene fecha: lo construido o derribado después del vuelo no está bien.
-- Puentes, pasos inferiores y carreteras hundidas (Jinámar, Meridiano, La Laguna) tienen el nivel del suelo aproximado.
-- No se dibujan invernaderos (Arucas, Vecindario), depósitos abiertos ni las tuberías de la refinería.
+- Lista completa con coordenadas: (en el corpus) CAN_pasea_edificios_corregidos_29zonas_v2_20261230. Resultados por zona, antes y después: están en la carpeta de la versión 19.
 
 ## Qué cambió en la 18 respecto a la 17
 - Solo el aspecto: logo de Pensares, colores, letras y cabecera de los portales del grupo, en el índice y en las 29 zonas. El índice tiene tema claro y oscuro.
