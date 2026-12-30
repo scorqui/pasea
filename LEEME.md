@@ -1,6 +1,6 @@
-# Pasea tu clima, versión 20: veintinueve zonas de siete islas (30-12-2026)
+# Pasea tu clima, versión 21: veintinueve zonas de siete islas (30-12-2026)
 
-Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 20: grupo PENSARes (ULL).
+Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 21: grupo PENSARes (ULL).
 Las versiones anteriores se conservan aparte, completas.
 
 ## Cómo se abre
@@ -42,7 +42,16 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 ## Dónde hace falta sombra primero
 `sombra/index.html`: diez tramos de calle por zona, según los trayectos a pie al centro de salud, al colegio y, en Tenerife, a guagua y tranvía. En cada tramo se prueban árboles, toldos, pérgolas o pavimento claro y se ve cuánto baja el calor. Son valores de modelo, sin medir en la calle.
 
-## Qué cambia respecto a la 19
+## Qué cambia respecto a la 20
+- Añadidos 1.376 edificios o partes (198.211 m²) que faltaban. Se han buscado en todo lo que el LiDAR mide con altura de edificio y no estaba dibujado (34.932 sitios); un clasificador los ordenó y se miraron 2.800 sobre la ortofoto. El contorno sale del LiDAR de 1 m y es aproximado.
+- El Edificio Central de la Universidad, en La Laguna, tiene fachada, portada y escalinata dibujadas a mano a partir de fotos de la propia universidad, que no se incluyen. Las medidas son aproximadas.
+- Botón «Avisar de un error» en la ficha de cada edificio y de cada punto de la calle. El aviso se queda en el aparato hasta que se copia o se descarga. Lleva el punto y la zona, sin datos de la persona.
+- Lo que sigue faltando, medido con otra muestra al azar de 280 sitios de esta versión: alrededor del 1,5 % de la superficie construida (entre el 1,0 y el 2,0 %, con un 95 % de confianza). El 1,1 % son cuerpos enteros y el 0,4 %, bordes de edificios ya dibujados. Muchos son casetas y anexos de menos de 60 m²; también hay casas pegadas a una ladera, que el LiDAR junta con el terreno. La superficie se ha estimado a ojo. En la versión 20 la misma prueba dio el 1,8 % (1,2 a 2,4): con muestras de este tamaño no se puede asegurar cuánto ha bajado.
+- La sobra de edificios no se ha vuelto a medir: el 1,4 % de abajo es de la versión 20.
+- Rehechos sombra, calor, árboles y red a pie. El método de cálculo no cambia.
+- Lista completa: (en el corpus) CAN_pasea_edificios_corregidos_29zonas_v3_20261230 (versiones 19 a 21). Zonas, antes y después: (en el corpus) CAN_pasea_tu_clima_29zonas_v21_20261230.
+
+## Qué cambió en la 20 respecto a la 19
 - Quitados 1.001 cuerpos (56.347 m²) que eran jardín, árboles, piscina, patio o suelo. El Catastro los incluye en la ficha del edificio, casi siempre con cero plantas, y se dibujaban como un bloque. De ellos, 705 salieron de mirar en la foto 3.894 cuerpos sospechosos y de repasar 211 de los añadidos, entre ellos varios árboles que la versión 19 había dibujado por error como edificio. Ejemplo: la glorieta del edificio central de la ULL, en La Laguna.
 - Corregida la altura de 1.386 cuerpos bajos o pequeños que se dibujaban con la altura del edificio entero.
 - Añadidos 589 edificios o partes (121.770 m²) que faltaban, elegidos al mirar 1.262 sitios sobre la ortofoto. La búsqueda de la versión 19 los había dejado fuera.
@@ -50,15 +59,13 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 - Rehechos sombra, calor, árboles, fachadas y red a pie. El método de cálculo no cambia. La escalinata se ve, pero no cuenta como obstáculo en el cálculo.
 - Error que queda, medido con 420 edificios al azar de la versión entregada, mirados uno a uno en la ortofoto: 6 no son un edificio en la foto (1,4 %; el valor real está entre el 0,5 y el 3,1 %, con un 95 % de confianza) y otros 4 son dudosos. En cuatro de los seis, el LiDAR sí mide un cuerpo alto: pueden ser derribos u obras entre los dos vuelos. Las muestras de las pasadas anteriores dieron 2,4 % (6 de 252), 1,8 % (6 de 336) y 1,4 % (6 de 420).
 - En la misma muestra, la altura dibujada está a menos de 2 m del LiDAR en 398 de 420 y a menos de 4 m en 414. No es una prueba independiente: las alturas salen de ese mismo LiDAR.
-- La muestra no dice cuántos edificios faltan, solo cuántos sobran.
-- Lista completa: (en el corpus) CAN_pasea_edificios_corregidos_29zonas_v2_20261230 (versiones 19 y 20). Zonas, antes y después: (en el corpus) CAN_pasea_tu_clima_29zonas_v20_20261230.
 
 ## Lo que puede seguir mal en los edificios
-- Pueden faltar piezas de menos de unos 50 m², y edificios en la franja de 15 m del borde de cada zona.
+- Siguen faltando casetas, anexos y alguna casa pegada a una ladera (ver arriba), y edificios en la franja de 15 m del borde de cada zona.
 - En diez sitios el LiDAR mide un edificio y la foto enseña un solar. Se dejan como en la foto: no sabemos cuál es más reciente.
 - Los desplazamientos del Catastro solo se corrigen en edificios sueltos o manzanas completas y a partir de unos 3 m. El LiDAR está corrido entre 1 y 2 m respecto al Catastro, así que algún bloque recolocado en la 19 puede estar movido de más en esa medida.
 - Donde el LiDAR no da altura, se ponen 3,2 m por planta del Catastro.
-- Ventanas, balcones y colores de fachada son genéricos, salvo en las calles trabajadas con foto.
+- Ventanas, balcones y colores de fachada son genéricos, salvo en las calles trabajadas con foto y en el Edificio Central de la ULL.
 - Otras escalinatas, rampas y porches no se dibujan.
 - Puentes, pasos inferiores y carreteras hundidas (Jinámar, Meridiano, La Laguna) tienen el nivel del suelo aproximado.
 - No se dibujan invernaderos (Arucas, Vecindario), contenedores ni las tuberías de la refinería.
@@ -70,7 +77,7 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 - Recolocados 269 edificios o grupos de casas que el Catastro sitúa entre 3 y 7 m fuera de su sitio, sobre todo en La Cuesta y Puerto de la Cruz. Van ahora donde los mide el LiDAR.
 - Se han rehecho con ello sombra, calor, árboles, fachadas y red a pie. El método de cálculo no cambia.
 - Comprobado: las 29 zonas abren sin errores en Chrome, y 150 trayectos al azar por zona tienen todos camino. Quedan cinco roces con edificios y dos sitios con salto de altura (La Cuesta y Schamann).
-- Lista completa con coordenadas: (en el corpus) CAN_pasea_edificios_corregidos_29zonas_v2_20261230. Resultados por zona, antes y después: están en la carpeta de la versión 19.
+- Lista completa con coordenadas: (en el corpus) CAN_pasea_edificios_corregidos_29zonas_v3_20261230. Resultados por zona, antes y después: están en la carpeta de la versión 19.
 
 ## Qué cambió en la 18 respecto a la 17
 - Solo el aspecto: logo de Pensares, colores, letras y cabecera de los portales del grupo, en el índice y en las 29 zonas. El índice tiene tema claro y oscuro.
@@ -98,8 +105,14 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 - El paseo empieza en el punto marcado: 29 puntos por zona, ninguno fuera de sitio.
 - La portada, el filtro por isla, el selector y el salto desde un archivo de la versión 16 a una zona nueva. Probado solo en Chrome.
 
-## Tablas y código
-Las tablas (xlsx, csv, parquet y gpkg) y el código están en el corpus y en el disco del grupo, no aquí.
+## Tablas
+Carpeta tablas/: zonas y edificios corregidos, en xlsx, csv, parquet y gpkg. Las de la versión 17 quedan superadas.
+
+## Rehacer la corrección de edificios
+`codigo/correccion_edificios/`: `busca.py` y `filtra.py` (candidatos), `decide.py` y `segunda.py` (lo decidido a ojo), `corrige.py` (aplica), `tercera.py`, `cuarta.py` y `quinta.py` (correcciones de la 20), `escal.py` (escalinata), `rehace.sh` (cada zona), `audita.py` y `muestra.py` (comprobación); de la 21, `falta21.py`, `clas21.py`, `etq.py` y `sexta.py` (lo que faltaba), `queda2.py` (lo que queda), `rehace21.sh`, `tabla21.py`. Necesita los contornos del Catastro, que están en el corpus.
+
+## Rehacer las cuatro zonas de la versión 17
+`codigo/`: `centros4.py`, `centros4b.py`, `lid4.py` y `orto4.py` (datos), `coloca4.py` (recortes del Mac), `config_12.py` (clima y configuración), `zona12.sh` (cada zona), `fin12.sh` (pruebas y paquete), `monta11.sh` (índice y HTML). `calle_zona.py` necesita la tabla de plantas del Catastro, que está en el corpus y no se incluye aquí.
 
 ## Qué cambió en la 16 respecto a la 15.1
 - Doce zonas nuevas, pedidas por Serafin el 29-12-2026. Barrios vulnerables: Jinámar, Risco de San Nicolás, Taco y Añaza. Ciudades: Telde, Arucas, La Orotava y Puerto de la Cruz. Zonas turísticas: Playa del Inglés, Corralejo, Costa Teguise y Playa Blanca.
