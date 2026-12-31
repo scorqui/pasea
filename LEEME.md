@@ -1,6 +1,6 @@
-# Pasea tu clima, versión 22: treinta y seis zonas de siete islas (31-12-2026)
+# Pasea tu clima, versión 23: treinta y seis zonas de siete islas (31-12-2026)
 
-Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 22: grupo PENSARes (ULL).
+Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 23: grupo PENSARes (ULL).
 Las versiones anteriores se conservan aparte, completas.
 
 ## Cómo se abre
@@ -9,13 +9,13 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 
 | Zona | Archivo | | Palmeras reconocidas | Muros de jardín, km |
 |---|---|---|---|---|
-| Breña Alta: San Pedro | `sanpedro.html` | nueva | 457 | 2,5 |
-| Breña Alta: Buenavista de Arriba | `buenavista.html` | nueva | 465 | 0,4 |
-| Breña Alta: Bajamar | `bajamar.html` | nueva | 96 | 0,6 |
-| Breña Alta: San Isidro | `sanisidro.html` | nueva | 76 | 0,5 |
-| Güímar centro | `guimar.html` | nueva | 146 | 3,5 |
-| Arafo centro | `arafo.html` | nueva | 53 | 2,5 |
-| Candelaria centro | `candelaria.html` | nueva | 91 | 4,6 |
+| Breña Alta: San Pedro | `sanpedro.html` | rehecha | 457 | 2,5 |
+| Breña Alta: Buenavista de Arriba | `buenavista.html` | rehecha | 91 | 0,1 |
+| Breña Alta: Bajamar | `bajamar.html` | rehecha | 96 | 0,6 |
+| Breña Alta: San Isidro | `sanisidro.html` | rehecha | 76 | 0,5 |
+| Güímar centro | `guimar.html` | rehecha | 146 | 3,5 |
+| Arafo centro | `arafo.html` | rehecha | 53 | 2,4 |
+| Candelaria centro | `candelaria.html` | rehecha | 91 | 4,5 |
 | Valverde | `valverde.html` |  | 70 | 1,4 |
 | Los Llanos de Aridane centro | `losllanos.html` |  | 79 | 3,6 |
 | Santa Cruz de La Palma centro | `santacruzpalma.html` |  | 154 | 3,3 |
@@ -47,16 +47,48 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 | Teguise: Costa Teguise | `costateguise.html` |  | 881 | 3,6 |
 
 ## Dónde hace falta sombra primero
-`sombra/index.html`: diez tramos de calle por zona, según los trayectos a pie al centro de salud, al colegio y, en Tenerife, a guagua y tranvía. En cada tramo se prueban árboles, toldos, pérgolas o pavimento claro y se ve cuánto baja el calor. Son treinta y cuatro zonas: Bajamar y San Isidro no entran, porque casi nadie tiene el centro de salud a menos de media hora a pie. Son valores de modelo, sin medir en la calle.
+`sombra/index.html`: diez tramos de calle por zona, según los trayectos a pie al centro de salud, al colegio y, en Tenerife, a guagua y tranvía. En cada tramo se prueban árboles, toldos, pérgolas o pavimento claro y se ve cuánto baja el calor. El mapa tiene un control de hora, de 8 a 20 h. Son treinta y tres zonas: Bajamar, San Isidro y Buenavista de Arriba no están, porque casi nadie llega a pie al centro de salud.
 
-## Qué cambia respecto a la 21
+## Qué cambia respecto a la 22
+- Buenavista de Arriba se ha movido unos 900 m hacia el suroeste, ladera arriba: 550 m de altitud media (entre 382 y 810). El cuadrado anterior, a 438 m, se conserva en la versión 22.
+- Corregidos los edificios de las siete zonas que entraron en la 22: Breña Alta, Candelaria, Arafo y Güímar.
+- 120 iglesias y ermitas, en 32 zonas, se dibujan con la forma que mide el LiDAR: naves, cúpulas y torres. Antes salían como bloques de viviendas, con ventanas y balcones.
+- El método de cálculo del calor no cambia. En las veintinueve zonas anteriores tampoco cambian los datos: solo se ven distintas las iglesias.
+
+## Edificios de las siete zonas
+- Qué fallaba: el Catastro dibuja con cero plantas bancos, jardineras, piscinas y patios, y la app los levantaba como casetas (así estaba la plaza de San Pedro). Otros contornos eran más grandes que el edificio, o el edificio ya no era ese.
+- Quitados 101 cuerpos (6.424 m²), 29 en San Pedro y 29 en Buenavista; recortados 12; redibujados 7; añadidos 69 (5.945 m²), casi todos en el cuadrado nuevo de Buenavista; altura corregida en 9.
+- Lo que falta, con una muestra nueva al azar de 280 sitios: alrededor del 1,6 % de la superficie construida (entre el 1,0 y el 2,4 %, con un 95 % de confianza). En la versión 22 dio 2,5 % (1,7 a 3,4): los dos márgenes se solapan, así que la mejora no está demostrada.
+- Lo que sobra: tras la primera ronda, 7 de 210 cuerpos al azar no eran un edificio en la foto (3,3 %; entre el 1,4 y el 6,7 %) y otros 8 eran dudosos; casi todos pequeños y tres de ellos en Buenavista. Después se miraron los 477 cuerpos de Buenavista y 465 sospechosos de las otras seis, y se quitaron los que no eran edificio. No se ha vuelto a medir. Seguirá habiendo casetas y muros mal dibujados.
+- La superficie se ha estimado a ojo. En las laderas el LiDAR confunde casas y bancales, y la altura de algunas casas sale baja.
+- Lista completa: (en el corpus) CAN_pasea_edificios_corregidos_36zonas_v5_20261231.
+
+## Iglesias
+- Salen de los lugares de culto de OpenStreetMap que tienen edificio propio reconocible. No están todas. Lista: (en el corpus) CAN_pasea_iglesias_v1_20261231.
+- La forma sale de la superficie LiDAR de 0,5 m, por eso los bordes son algo irregulares y las torres quedan como cajas. Los muros son lisos y claros, sin puertas ni ventanas, porque no están medidos.
+- Es solo aspecto: la sombra y el calor ya usaban esas alturas.
+
+## Clima y altitud de Breña Alta
+- Altitud media: San Pedro, 345 m; Buenavista de Arriba, 550 m; San Isidro, 536 m; Bajamar, unos 110 m en la parte de tierra. Buenavista es la que llega más arriba, pero de media queda casi igual que San Isidro.
+- No hay estación con datos diarios en el municipio. San Pedro, Buenavista y San Isidro usan San Andrés y Sauces (C148F, 362 m), a unos 16 km, ajustada por altitud. Cuanto más lejos de esos 362 m, menos segura: Buenavista y San Isidro son las más dudosas.
+- En Buenavista, 1 de cada 6 rutas al azar no encuentra camino, porque el camino real sale del cuadrado.
+- Buenavista tiene menos de 700 residentes en el cuadrado, y solo 6 de 139 mayores llegan a pie al centro de salud en menos de 30 minutos: no entra en «Sombra primero».
+
+## Comprobado en la 23
+- Las 36 zonas abren sin errores en Chrome, y también el índice (en ordenador y en móvil) y el salto de una zona a otra.
+- 150 trayectos al azar en cada una de las siete zonas: sin saltos de altura. Tres rozan un edificio en 8 o 9 m (uno en Arafo y dos en Buenavista). En Buenavista, 16 no encuentran camino dentro del cuadrado.
+- Una ruta completa por zona en el navegador, con horas de salida y recorrido, sin errores, y 61 rutas al azar que se ven enteras en pantalla.
+- En Bajamar las rutas solo cubren la franja de la costa.
+- Las 120 iglesias se han visto una a una en imagen; varias quedaron fuera porque el LiDAR no las dibujaba bien.
+
+## Qué cambió en la 22 respecto a la 21
 - Siete zonas nuevas, pedidas por Serafin el 31-12-2026. En Breña Alta (La Palma): San Pedro, Buenavista de Arriba, Bajamar y San Isidro. En Tenerife: Candelaria, Arafo y Güímar.
 - Las veintinueve zonas anteriores no cambian de datos ni de cálculo; solo llevan la corrección de abajo y enlazan a las nuevas.
 - Corregido un fallo que venía de la versión 15: al dibujar algunas rutas largas la vista se iba fuera del mapa y la pantalla quedaba en azul. En las seis zonas anteriores probadas pasaba en 21 de 69 rutas al azar. Ahora, 417 rutas al azar en 35 zonas se ven enteras (en Bajamar se probó una). La ruta y sus tiempos ya eran correctos.
 - El método de cálculo del calor no cambia.
 
 ## Edificios de las siete zonas nuevas
-- Revisados antes de publicar: 1.707 sitios donde el LiDAR mide altura y no había nada dibujado, 493 cuerpos sospechosos y, al azar, 560 sitios vacíos y 210 cuerpos, todos sobre la ortofoto. Añadidos 767 (137.796 m²) y quitados 0 (0 m²).
+- Revisados antes de publicar: 1.707 sitios donde el LiDAR mide altura y no había nada dibujado, 493 cuerpos sospechosos y, al azar, 560 sitios vacíos y 210 cuerpos, todos sobre la ortofoto. Añadidos 767 (137.796 m²) y quitados 93.
 - Lo que faltaba tras las dos primeras rondas, con una muestra al azar de 280 sitios: alrededor del 2,5 % de la superficie construida (entre el 1,7 y el 3,4 %, con un 95 % de confianza). Es más que en las veintinueve anteriores (1,5 %), porque hay más casas sueltas, cuartos de aperos y laderas. Después se dibujaron los más claros de esa muestra; no se ha vuelto a medir.
 - Lo que sobra: de 210 cuerpos al azar, 2 no son un edificio en la foto (1,0 %; entre el 0,1 y el 3,4 %) y otros 5 son dudosos. Los dos se quitaron.
 - La superficie se ha estimado a ojo. En las laderas el LiDAR confunde casas y bancales, y la altura de algunas casas sale baja.
@@ -68,7 +100,7 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 - Candelaria: Güímar (C439J, 115 m). Arafo: C438N (463 m, término de Candelaria); los días pueden salir alrededor de 1 °C más cálidos que los reales. Güímar: media de las dos según la altitud (53 y 47 %).
 
 ## Altitud y situación en Breña Alta
-- San Pedro, 345 m de media; Buenavista de Arriba, 438 m; Bajamar, unos 110 m en la parte de tierra; San Isidro, 536 m. San Isidro queda más alta que Buenavista.
+- San Pedro, 345 m de media; Buenavista de Arriba, 438 m (cuadrado de la versión 22); Bajamar, unos 110 m en la parte de tierra; San Isidro, 536 m. San Isidro queda más alta que Buenavista.
 
 ## Otros límites de las siete zonas
 - Las palmeras se han reconocido de forma automática y no se han revisado una a una.
@@ -118,7 +150,7 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 - Recolocados 269 edificios o grupos de casas que el Catastro sitúa entre 3 y 7 m fuera de su sitio, sobre todo en La Cuesta y Puerto de la Cruz. Van ahora donde los mide el LiDAR.
 - Se han rehecho con ello sombra, calor, árboles, fachadas y red a pie. El método de cálculo no cambia.
 - Comprobado: las 29 zonas abren sin errores en Chrome, y 150 trayectos al azar por zona tienen todos camino. Quedan cinco roces con edificios y dos sitios con salto de altura (La Cuesta y Schamann).
-- Lista completa con coordenadas: (en el corpus) CAN_pasea_edificios_corregidos_36zonas_v4_20261231. Resultados por zona, antes y después: están en la carpeta de la versión 19.
+- Lista completa con coordenadas: (en el corpus) CAN_pasea_edificios_corregidos_36zonas_v5_20261231. Resultados por zona, antes y después: están en la carpeta de la versión 19.
 
 ## Qué cambió en la 18 respecto a la 17
 - Solo el aspecto: logo de Pensares, colores, letras y cabecera de los portales del grupo, en el índice y en las 29 zonas. El índice tiene tema claro y oscuro.
@@ -147,10 +179,13 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 - La portada, el filtro por isla, el selector y el salto desde un archivo de la versión 16 a una zona nueva. Probado solo en Chrome.
 
 ## Tablas
-Las tablas de zonas y de edificios corregidos están en el corpus, en xlsx, csv, parquet y gpkg.
+Tablas (en el corpus): zonas (CAN_pasea_tu_clima_36zonas_v23_20261231) edificios corregidos (CAN_pasea_edificios_corregidos_36zonas_v5_20261231) e iglesias (CAN_pasea_iglesias_v1_20261231), en xlsx, csv, parquet y gpkg. Las de la versión 17 quedan superadas.
 
 ## Rehacer la corrección de edificios
 `codigo/correccion_edificios/`: `busca.py` y `filtra.py` (candidatos), `decide.py` y `segunda.py` (lo decidido a ojo), `corrige.py` (aplica), `tercera.py`, `cuarta.py` y `quinta.py` (correcciones de la 20), `escal.py` (escalinata), `rehace.sh` (cada zona), `audita.py` y `muestra.py` (comprobación); de la 21, `falta21.py`, `clas21.py`, `etq.py` y `sexta.py` (lo que faltaba), `queda2.py` (lo que queda), `rehace21.sh`, `tabla21.py`. Necesita los contornos del Catastro, que están en el corpus.
+
+## Rehacer lo de la versión 23
+`codigo/correccion_edificios/`: `cero23.py`, `bv23.py`, `nov_ops.py`, `novena.py`, `chico.py`, `decima.py` (edificios), `n23.py`, `sob23.py`, `queda23.py` (error), `todo23.sh`, `entrega23.sh`. `codigo/iglesias/`: `cand.py`, `sel.json` (las elegidas), `malla.py`, `pack23.py`.
 
 ## Rehacer las siete zonas de la versión 22
 `codigo/zonas_v22/`: `baja7.py`, `centros7.py`, `centros7b.py`, `une7.py`, `lid7.py` y `orto7.py` (datos), `coloca7.py` (recortes del Mac), `clima7.py` y `config_12.py` (clima y configuración). `codigo/correccion_edificios/`: `aud7.sh`, `clas22.py`, `septima.py`, `ronda22.py`, `octava.py` (edificios), `queda22b.py` (error), `todo22.sh` y `entrega22.sh`.
