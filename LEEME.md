@@ -49,6 +49,9 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 | Arrecife centro | `arrecife.html` | rehecha | 277 | 8,7 |
 | Teguise: Costa Teguise | `costateguise.html` | rehecha | 877 | 3,6 |
 
+## Dónde hace falta sombra primero
+`sombra/index.html`: diez tramos de calle por zona, según los trayectos a pie al centro de salud, al colegio y, en Tenerife, a guagua y tranvía. En cada tramo se prueban árboles, toldos, pérgolas o pavimento claro y se ve cuánto baja el calor. El mapa tiene un control de hora, de 8 a 20 h. Son treinta y seis zonas: Bajamar, San Isidro y Buenavista de Arriba no están, porque casi nadie llega a pie al centro de salud.
+
 ## Qué cambia respecto a la 24
 - Más edificios en las veintinueve zonas anteriores a la versión 22: 2.228 tejados más (114.049 m²). Entre ellos, un colegio entero en Vecindario y la parte central de un edificio grande de Puerto del Rosario.
 - Sombra, calor y rutas de esas zonas, calculados otra vez con los edificios nuevos. El método no cambia.
