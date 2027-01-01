@@ -1,6 +1,6 @@
-# Pasea tu clima, versión 23: treinta y seis zonas de siete islas (31-12-2026)
+# Pasea tu clima, versión 24: treinta y nueve zonas de siete islas (1-1-2027)
 
-Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 23: grupo PENSARes (ULL).
+Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 24: grupo PENSARes (ULL).
 Las versiones anteriores se conservan aparte, completas.
 
 ## Cómo se abre
@@ -11,11 +11,14 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 |---|---|---|---|---|
 | Breña Alta: San Pedro | `sanpedro.html` | rehecha | 457 | 2,5 |
 | Breña Alta: Buenavista de Arriba | `buenavista.html` | rehecha | 91 | 0,1 |
-| Breña Alta: Bajamar | `bajamar.html` | rehecha | 96 | 0,6 |
-| Breña Alta: San Isidro | `sanisidro.html` | rehecha | 76 | 0,5 |
-| Güímar centro | `guimar.html` | rehecha | 146 | 3,5 |
-| Arafo centro | `arafo.html` | rehecha | 53 | 2,4 |
+| Breña Alta: Bajamar | `bajamar.html` | rehecha | 96 | 0,5 |
+| Breña Alta: San Isidro | `sanisidro.html` | rehecha | 76 | 0,6 |
+| Güímar centro | `guimar.html` | rehecha | 146 | 3,6 |
+| Arafo centro | `arafo.html` | rehecha | 53 | 2,5 |
 | Candelaria centro | `candelaria.html` | rehecha | 91 | 4,5 |
+| Icod de los Vinos centro | `icod.html` | nueva | 314 | 3,8 |
+| Güímar: Puertito de Güímar | `puertito.html` | nueva | 45 | 2,8 |
+| San Bartolomé de Tirajana: San Fernando | `sanfernando.html` | nueva | 173 | 7,5 |
 | Valverde | `valverde.html` |  | 70 | 1,4 |
 | Los Llanos de Aridane centro | `losllanos.html` |  | 79 | 3,6 |
 | Santa Cruz de La Palma centro | `santacruzpalma.html` |  | 154 | 3,3 |
@@ -47,9 +50,43 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 | Teguise: Costa Teguise | `costateguise.html` |  | 881 | 3,6 |
 
 ## Dónde hace falta sombra primero
-`sombra/index.html`: diez tramos de calle por zona, según los trayectos a pie al centro de salud, al colegio y, en Tenerife, a guagua y tranvía. En cada tramo se prueban árboles, toldos, pérgolas o pavimento claro y se ve cuánto baja el calor. El mapa tiene un control de hora, de 8 a 20 h. Son treinta y tres zonas: Bajamar, San Isidro y Buenavista de Arriba no están, porque casi nadie llega a pie al centro de salud.
+`sombra/index.html`: diez tramos de calle por zona, según los trayectos a pie al centro de salud, al colegio y, en Tenerife, a guagua y tranvía. En cada tramo se prueban árboles, toldos, pérgolas o pavimento claro y se ve cuánto baja el calor. El mapa tiene un control de hora, de 8 a 20 h. Son treinta y seis zonas: Bajamar, San Isidro y Buenavista de Arriba no están, porque casi nadie llega a pie al centro de salud.
 
-## Qué cambia respecto a la 22
+## Qué cambia respecto a la 23
+- Tres zonas nuevas, pedidas por Serafin el 1-1-2027: Puertito de Güímar, San Fernando de Maspalomas e Icod de los Vinos.
+- Más edificios en las siete zonas de la versión 22 (Breña Alta, Candelaria, Arafo y Güímar): 819 tejados más (35.136 m²).
+- Las otras veintinueve zonas no cambian. El método de cálculo del calor tampoco.
+
+## CORRECCIÓN: falta más de lo que decíamos
+- Las versiones anteriores decían que faltaba por dibujar el 1,5, el 2,5 o el 1,6 % de lo construido. Esas cifras eran demasiado bajas: solo se buscaba donde el LiDAR medía altura, y allí no salen las casas bajas ni las pegadas a una ladera. No hay que citarlas.
+- Medido de otra forma (cuadros de 40 m al azar, mirados enteros sobre la foto), en las siete zonas falta alrededor del 10,2 % de la superficie construida (entre el 8,5 y el 12,1 %, con un 95 % de confianza), ya con los tejados añadidos. Son 240 cuadros.
+- En las tres zonas nuevas falta alrededor del 11,4 % (entre el 9,0 y el 14,2 %). Son 180 cuadros.
+- La cuenta incluye los bordes de edificios dibujados algo corridos, no solo edificios enteros. La superficie se ha estimado a ojo, en una sola revisión.
+- Las otras veintinueve zonas no se han medido así: es probable que también falte más del 1,5 %.
+
+## Edificios de la versión 24
+- En las tres zonas nuevas se han añadido 547 tejados (51.407 m²) al dibujo del Catastro, se han quitado 51 cuerpos que en la foto no son un edificio (11.774 m²) y se ha corregido la altura de 59.
+- 194 de los tejados añadidos (9.064 m²) llevan una altura supuesta de 2,6 m: se ven en la foto, pero el LiDAR no los separa del terreno. La columna altura_es dice cuáles.
+- El contorno de lo añadido sale de la foto y del LiDAR de 1 m, y es aproximado. A veces un solo cuerpo cubre una hilera de casas.
+- No se dibujan los invernaderos de cultivo del Puertito, que ocupan una parte grande del cuadrado y dan sombra dentro. Tampoco caravanas, contenedores ni depósitos.
+- Lista completa: tablas/CAN_pasea_edificios_corregidos_39zonas_v6_20270101.
+
+## Las tres zonas nuevas
+- Puertito de Güímar usa la estación de Güímar (C439J, 115 m), a 2,8 km, ajustada a la costa. San Fernando usa Maspalomas (C639M), a 1,4 km. Icod no tiene estación cercana: mezcla Puerto de la Cruz (57 %) y La Victoria (43 %), con ajuste. El clima de Icod es el menos seguro de los tres.
+- San Fernando y Playa del Inglés comparten el 38 % del cuadrado: no hay que sumar residentes ni edificios de las dos.
+- El centro de salud de San Fernando está en El Tablero, unos 500 m fuera del cuadrado. El consultorio del Puertito está puesto en el centro de su calle; el edificio exacto no está confirmado.
+- Viajes de guagua por parada: solo Icod y el Puertito. En Gran Canaria no están publicados.
+- En el Puertito, la foto acaba mar adentro en un rectángulo negro; se ha rellenado con el mar de al lado. Es solo aspecto.
+- Nueve iglesias más con su forma: 129 en total. Lista: tablas/CAN_pasea_iglesias_v2_20270101.
+
+## Comprobado en la 24
+- Las 39 zonas abren sin errores en Chrome, y también el índice (en ordenador y en móvil) y el salto de una zona a otra.
+- 150 trayectos al azar en cada una de las diez zonas nuevas o rehechas: sin saltos de altura. Diez rozan un edificio en 8 o 9 m (siete en un mismo punto de Icod, dos en Buenavista y uno en Arafo). En Buenavista, 16 no encuentran camino dentro del cuadrado.
+- Una ruta completa por zona en el navegador, con horas de salida y recorrido, sin errores, y 85 rutas al azar que se ven enteras en pantalla (en Bajamar no cayó ninguna en la red de calles).
+- «Sombra primero»: las 36 zonas y las 13 horas se abren sin errores.
+- Los tejados añadidos se han mirado uno a uno sobre la foto.
+
+## Qué cambió en la 23 respecto a la 22
 - Buenavista de Arriba se ha movido unos 900 m hacia el suroeste, ladera arriba: 550 m de altitud media (entre 382 y 810). El cuadrado anterior, a 438 m, se conserva en la versión 22.
 - Corregidos los edificios de las siete zonas que entraron en la 22: Breña Alta, Candelaria, Arafo y Güímar.
 - 120 iglesias y ermitas, en 32 zonas, se dibujan con la forma que mide el LiDAR: naves, cúpulas y torres. Antes salían como bloques de viviendas, con ventanas y balcones.
@@ -58,13 +95,13 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 ## Edificios de las siete zonas
 - Qué fallaba: el Catastro dibuja con cero plantas bancos, jardineras, piscinas y patios, y la app los levantaba como casetas (así estaba la plaza de San Pedro). Otros contornos eran más grandes que el edificio, o el edificio ya no era ese.
 - Quitados 101 cuerpos (6.424 m²), 29 en San Pedro y 29 en Buenavista; recortados 12; redibujados 7; añadidos 69 (5.945 m²), casi todos en el cuadrado nuevo de Buenavista; altura corregida en 9.
-- Lo que falta, con una muestra nueva al azar de 280 sitios: alrededor del 1,6 % de la superficie construida (entre el 1,0 y el 2,4 %, con un 95 % de confianza). En la versión 22 dio 2,5 % (1,7 a 3,4): los dos márgenes se solapan, así que la mejora no está demostrada.
+- (Cifra demasiado baja, ver la corrección de arriba.) Lo que falta, con una muestra nueva al azar de 280 sitios: alrededor del 1,6 % de la superficie construida (entre el 1,0 y el 2,4 %, con un 95 % de confianza). En la versión 22 dio 2,5 % (1,7 a 3,4): los dos márgenes se solapan, así que la mejora no está demostrada.
 - Lo que sobra: tras la primera ronda, 7 de 210 cuerpos al azar no eran un edificio en la foto (3,3 %; entre el 1,4 y el 6,7 %) y otros 8 eran dudosos; casi todos pequeños y tres de ellos en Buenavista. Después se miraron los 477 cuerpos de Buenavista y 465 sospechosos de las otras seis, y se quitaron los que no eran edificio. No se ha vuelto a medir. Seguirá habiendo casetas y muros mal dibujados.
 - La superficie se ha estimado a ojo. En las laderas el LiDAR confunde casas y bancales, y la altura de algunas casas sale baja.
-- Lista completa: (en el corpus) CAN_pasea_edificios_corregidos_36zonas_v5_20261231.
+- Lista completa: tablas/CAN_pasea_edificios_corregidos_39zonas_v6_20270101.
 
 ## Iglesias
-- Salen de los lugares de culto de OpenStreetMap que tienen edificio propio reconocible. No están todas. Lista: (en el corpus) CAN_pasea_iglesias_v1_20261231.
+- Salen de los lugares de culto de OpenStreetMap que tienen edificio propio reconocible. No están todas. Lista: tablas/CAN_pasea_iglesias_v2_20270101.
 - La forma sale de la superficie LiDAR de 0,5 m, por eso los bordes son algo irregulares y las torres quedan como cajas. Los muros son lisos y claros, sin puertas ni ventanas, porque no están medidos.
 - Es solo aspecto: la sombra y el calor ya usaban esas alturas.
 
@@ -89,7 +126,7 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 
 ## Edificios de las siete zonas nuevas
 - Revisados antes de publicar: 1.707 sitios donde el LiDAR mide altura y no había nada dibujado, 493 cuerpos sospechosos y, al azar, 560 sitios vacíos y 210 cuerpos, todos sobre la ortofoto. Añadidos 767 (137.796 m²) y quitados 93.
-- Lo que faltaba tras las dos primeras rondas, con una muestra al azar de 280 sitios: alrededor del 2,5 % de la superficie construida (entre el 1,7 y el 3,4 %, con un 95 % de confianza). Es más que en las veintinueve anteriores (1,5 %), porque hay más casas sueltas, cuartos de aperos y laderas. Después se dibujaron los más claros de esa muestra; no se ha vuelto a medir.
+- (Cifra demasiado baja, ver la corrección de arriba.) Lo que faltaba tras las dos primeras rondas, con una muestra al azar de 280 sitios: alrededor del 2,5 % de la superficie construida (entre el 1,7 y el 3,4 %, con un 95 % de confianza). Es más que en las veintinueve anteriores (1,5 %), porque hay más casas sueltas, cuartos de aperos y laderas. Después se dibujaron los más claros de esa muestra; no se ha vuelto a medir.
 - Lo que sobra: de 210 cuerpos al azar, 2 no son un edificio en la foto (1,0 %; entre el 0,1 y el 3,4 %) y otros 5 son dudosos. Los dos se quitaron.
 - La superficie se ha estimado a ojo. En las laderas el LiDAR confunde casas y bancales, y la altura de algunas casas sale baja.
 - En Candelaria y Arafo se han dibujado como edificio tres cubiertas claras que pueden ser invernaderos.
@@ -105,7 +142,7 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 ## Otros límites de las siete zonas
 - Las palmeras se han reconocido de forma automática y no se han revisado una a una.
 - Paradas de guagua: solo en Tenerife. La parada 7029, Candelaria (T), tiene 1.223 viajes al día con la misma parada de subida y de bajada [VERIFICAR].
-- El Puertito de Güímar no entra: está a unos 4 km del centro.
+- El Puertito de Güímar está a unos 4 km del centro: desde la versión 24 tiene su propio cuadrado.
 - Los datos sociales son de residentes.
 
 ## Comprobado en las siete nuevas
@@ -119,7 +156,7 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 - Añadidos 1.376 edificios o partes (198.211 m²) que faltaban. Se han buscado en todo lo que el LiDAR mide con altura de edificio y no estaba dibujado (34.932 sitios); un clasificador los ordenó y se miraron 2.800 sobre la ortofoto. El contorno sale del LiDAR de 1 m y es aproximado.
 - El Edificio Central de la Universidad, en La Laguna, tiene fachada, portada y escalinata dibujadas a mano a partir de fotos de la propia universidad, que no se incluyen. Las medidas son aproximadas.
 - Botón «Avisar de un error» en la ficha de cada edificio y de cada punto de la calle. El aviso se queda en el aparato hasta que se copia o se descarga. Lleva el punto y la zona, sin datos de la persona.
-- Lo que sigue faltando, medido con otra muestra al azar de 280 sitios de esta versión: alrededor del 1,5 % de la superficie construida (entre el 1,0 y el 2,0 %, con un 95 % de confianza). El 1,1 % son cuerpos enteros y el 0,4 %, bordes de edificios ya dibujados. Muchos son casetas y anexos de menos de 60 m²; también hay casas pegadas a una ladera, que el LiDAR junta con el terreno. La superficie se ha estimado a ojo. En la versión 20 la misma prueba dio el 1,8 % (1,2 a 2,4): con muestras de este tamaño no se puede asegurar cuánto ha bajado.
+- (Cifra demasiado baja, ver la corrección de arriba.) Lo que sigue faltando, medido con otra muestra al azar de 280 sitios de esta versión: alrededor del 1,5 % de la superficie construida (entre el 1,0 y el 2,0 %, con un 95 % de confianza). El 1,1 % son cuerpos enteros y el 0,4 %, bordes de edificios ya dibujados. Muchos son casetas y anexos de menos de 60 m²; también hay casas pegadas a una ladera, que el LiDAR junta con el terreno. La superficie se ha estimado a ojo. En la versión 20 la misma prueba dio el 1,8 % (1,2 a 2,4): con muestras de este tamaño no se puede asegurar cuánto ha bajado.
 - La sobra de edificios no se ha vuelto a medir: el 1,4 % de abajo es de la versión 20.
 - Rehechos sombra, calor, árboles y red a pie. El método de cálculo no cambia.
 - Zonas, antes y después: están en la carpeta de la versión 21.
@@ -150,7 +187,7 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 - Recolocados 269 edificios o grupos de casas que el Catastro sitúa entre 3 y 7 m fuera de su sitio, sobre todo en La Cuesta y Puerto de la Cruz. Van ahora donde los mide el LiDAR.
 - Se han rehecho con ello sombra, calor, árboles, fachadas y red a pie. El método de cálculo no cambia.
 - Comprobado: las 29 zonas abren sin errores en Chrome, y 150 trayectos al azar por zona tienen todos camino. Quedan cinco roces con edificios y dos sitios con salto de altura (La Cuesta y Schamann).
-- Lista completa con coordenadas: (en el corpus) CAN_pasea_edificios_corregidos_36zonas_v5_20261231. Resultados por zona, antes y después: están en la carpeta de la versión 19.
+- Lista completa con coordenadas: tablas/CAN_pasea_edificios_corregidos_39zonas_v6_20270101. Resultados por zona, antes y después: están en la carpeta de la versión 19.
 
 ## Qué cambió en la 18 respecto a la 17
 - Solo el aspecto: logo de Pensares, colores, letras y cabecera de los portales del grupo, en el índice y en las 29 zonas. El índice tiene tema claro y oscuro.
@@ -179,10 +216,13 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 - La portada, el filtro por isla, el selector y el salto desde un archivo de la versión 16 a una zona nueva. Probado solo en Chrome.
 
 ## Tablas
-Tablas (en el corpus): zonas (CAN_pasea_tu_clima_36zonas_v23_20261231) edificios corregidos (CAN_pasea_edificios_corregidos_36zonas_v5_20261231) e iglesias (CAN_pasea_iglesias_v1_20261231), en xlsx, csv, parquet y gpkg. Las de la versión 17 quedan superadas.
+Carpeta tablas/: zonas (CAN_pasea_tu_clima_39zonas_v24_20270101) edificios corregidos (CAN_pasea_edificios_corregidos_39zonas_v6_20270101) e iglesias (CAN_pasea_iglesias_v2_20270101), en xlsx, csv, parquet y gpkg. Las de la versión 17 quedan superadas.
 
 ## Rehacer la corrección de edificios
 `codigo/correccion_edificios/`: `busca.py` y `filtra.py` (candidatos), `decide.py` y `segunda.py` (lo decidido a ojo), `corrige.py` (aplica), `tercera.py`, `cuarta.py` y `quinta.py` (correcciones de la 20), `escal.py` (escalinata), `rehace.sh` (cada zona), `audita.py` y `muestra.py` (comprobación); de la 21, `falta21.py`, `clas21.py`, `etq.py` y `sexta.py` (lo que faltaba), `queda2.py` (lo que queda), `rehace21.sh`, `tabla21.py`. Necesita los contornos del Catastro, que están en el corpus.
+
+## Rehacer lo de la versión 24
+`codigo/correccion_edificios/`: `onceava.py` (siete zonas), `trece.py` y `doce.py` (tres nuevas), `gran.py` y `catorce.py` (naves e hileras), `n25.py`, `n27.py`, `mide27.py` (lo que falta), `base24.sh`, `post24.sh`, `entrega24.sh`. `codigo/zonas_v24/`: datos y clima de las tres zonas.
 
 ## Rehacer lo de la versión 23
 `codigo/correccion_edificios/`: `cero23.py`, `bv23.py`, `nov_ops.py`, `novena.py`, `chico.py`, `decima.py` (edificios), `n23.py`, `sob23.py`, `queda23.py` (error), `todo23.sh`, `entrega23.sh`. `codigo/iglesias/`: `cand.py`, `sel.json` (las elegidas), `malla.py`, `pack23.py`.
