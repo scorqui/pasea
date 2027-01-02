@@ -1,6 +1,6 @@
-# Pasea tu clima, versión 26: treinta y nueve zonas de siete islas (2-1-2027)
+# Pasea tu clima, versión 27: treinta y nueve zonas de siete islas (2-1-2027)
 
-Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 26: grupo PENSARes (ULL).
+Idea y prototipo, versiones 1 a 7: Francisco J. Armas Castellano. Versiones 8 a 27: grupo PENSARes (ULL).
 Las versiones anteriores se conservan aparte, completas.
 
 ## Cómo se abre
@@ -9,54 +9,76 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 
 | Zona | Archivo | | Palmeras reconocidas | Muros de jardín, km |
 |---|---|---|---|---|
-| Breña Alta: San Pedro | `sanpedro.html` | rehecha | 457 | 2,4 |
+| Breña Alta: San Pedro | `sanpedro.html` | rehecha | 457 | 2,5 |
 | Breña Alta: Buenavista de Arriba | `buenavista.html` | rehecha | 91 | 0,1 |
 | Breña Alta: Bajamar | `bajamar.html` | rehecha | 96 | 0,6 |
-| Breña Alta: San Isidro | `sanisidro.html` | rehecha | 76 | 0,6 |
-| Güímar centro | `guimar.html` | rehecha | 146 | 3,6 |
-| Arafo centro | `arafo.html` | rehecha | 53 | 2,4 |
-| Candelaria centro | `candelaria.html` | rehecha | 91 | 4,5 |
-| Icod de los Vinos centro | `icod.html` | rehecha | 314 | 3,7 |
-| Güímar: Puertito de Güímar | `puertito.html` | rehecha | 45 | 2,8 |
-| San Bartolomé de Tirajana: San Fernando | `sanfernando.html` | rehecha | 173 | 7,5 |
-| Valverde | `valverde.html` | rehecha | 70 | 1,5 |
+| Breña Alta: San Isidro | `sanisidro.html` | rehecha | 76 | 0,5 |
+| Güímar centro | `guimar.html` | como en la 26 | 146 | 3,6 |
+| Arafo centro | `arafo.html` | como en la 26 | 53 | 2,4 |
+| Candelaria centro | `candelaria.html` | como en la 26 | 91 | 4,5 |
+| Icod de los Vinos centro | `icod.html` | rehecha | 311 | 3,5 |
+| Güímar: Puertito de Güímar | `puertito.html` | como en la 26 | 45 | 2,8 |
+| San Bartolomé de Tirajana: San Fernando | `sanfernando.html` | como en la 26 | 173 | 7,5 |
+| Valverde | `valverde.html` | rehecha | 69 | 1,4 |
 | Los Llanos de Aridane centro | `losllanos.html` | rehecha | 79 | 3,7 |
 | Santa Cruz de La Palma centro | `santacruzpalma.html` | rehecha | 154 | 3,4 |
-| San Sebastián de La Gomera | `sansebastian.html` | rehecha | 195 | 2,2 |
-| Arona: Los Cristianos | `cristianos.html` | rehecha | 388 | 2,3 |
-| Puerto de la Cruz centro | `puertocruz.html` | rehecha | 535 | 4,1 |
-| La Orotava centro | `orotava.html` | rehecha | 287 | 7,0 |
-| La Laguna centro | `laguna.html` | rehecha | 330 | 4,1 |
-| La Laguna: Taco | `taco.html` | rehecha | 192 | 6,0 |
-| La Laguna: La Cuesta | `cuesta.html` | rehecha | 207 | 8,8 |
-| Santa Cruz: Ofra y Las Delicias | `ofra.html` | rehecha | 391 | 8,5 |
-| Santa Cruz: Añaza | `anaza.html` | rehecha | 240 | 3,6 |
-| Santa Cruz: Meridiano y Cabo Llanos | `meridiano.html` | rehecha | 304 | 2,5 |
-| Santa Cruz: Duggi y La Salle | `santacruz.html` | rehecha | 303 | 6,1 |
-| Santa Cruz: El Toscal | `toscal.html` | rehecha | 228 | 4,3 |
-| San Bartolomé de Tirajana: Playa del Inglés | `maspalomas.html` | rehecha | 330 | 8,0 |
-| Arucas centro | `arucas.html` | rehecha | 370 | 2,4 |
-| Santa Lucía: Vecindario | `vecindario.html` | rehecha | 170 | 5,6 |
-| Las Palmas: Alcaravaneras, Puerto y Guanarteme | `alcaravaneras.html` | rehecha | 143 | 5,2 |
-| Las Palmas: Schamann | `schamann.html` | rehecha | 303 | 6,8 |
-| Las Palmas: La Isleta | `isleta.html` | rehecha | 75 | 5,0 |
-| Las Palmas: Risco de San Nicolás, Triana y Vegueta | `risco.html` | rehecha | 280 | 3,6 |
-| Telde y Las Palmas: Jinámar | `jinamar.html` | rehecha | 283 | 1,8 |
-| Telde: San Juan y San Gregorio | `telde.html` | rehecha | 307 | 3,4 |
-| La Oliva: Corralejo | `corralejo.html` | rehecha | 31 | 3,2 |
-| Puerto del Rosario centro | `puertorosario.html` | rehecha | 186 | 10,9 |
-| Yaiza: Playa Blanca | `playablanca.html` | rehecha | 421 | 4,0 |
-| Arrecife centro | `arrecife.html` | rehecha | 277 | 8,7 |
-| Teguise: Costa Teguise | `costateguise.html` | rehecha | 876 | 3,7 |
+| San Sebastián de La Gomera | `sansebastian.html` | rehecha | 191 | 2,2 |
+| Arona: Los Cristianos | `cristianos.html` | rehecha | 388 | 2,5 |
+| Puerto de la Cruz centro | `puertocruz.html` | como en la 26 | 535 | 4,1 |
+| La Orotava centro | `orotava.html` | como en la 26 | 287 | 7,0 |
+| La Laguna centro | `laguna.html` | como en la 26 | 330 | 4,1 |
+| La Laguna: Taco | `taco.html` | como en la 26 | 192 | 6,0 |
+| La Laguna: La Cuesta | `cuesta.html` | como en la 26 | 207 | 8,8 |
+| Santa Cruz: Ofra y Las Delicias | `ofra.html` | como en la 26 | 391 | 8,5 |
+| Santa Cruz: Añaza | `anaza.html` | como en la 26 | 240 | 3,6 |
+| Santa Cruz: Meridiano y Cabo Llanos | `meridiano.html` | como en la 26 | 304 | 2,5 |
+| Santa Cruz: Duggi y La Salle | `santacruz.html` | como en la 26 | 303 | 6,1 |
+| Santa Cruz: El Toscal | `toscal.html` | como en la 26 | 228 | 4,3 |
+| San Bartolomé de Tirajana: Playa del Inglés | `maspalomas.html` | como en la 26 | 330 | 8,0 |
+| Arucas centro | `arucas.html` | como en la 26 | 370 | 2,4 |
+| Santa Lucía: Vecindario | `vecindario.html` | como en la 26 | 170 | 5,6 |
+| Las Palmas: Alcaravaneras, Puerto y Guanarteme | `alcaravaneras.html` | como en la 26 | 143 | 5,2 |
+| Las Palmas: Schamann | `schamann.html` | como en la 26 | 303 | 6,8 |
+| Las Palmas: La Isleta | `isleta.html` | como en la 26 | 75 | 5,0 |
+| Las Palmas: Risco de San Nicolás, Triana y Vegueta | `risco.html` | como en la 26 | 280 | 3,6 |
+| Telde y Las Palmas: Jinámar | `jinamar.html` | como en la 26 | 283 | 1,8 |
+| Telde: San Juan y San Gregorio | `telde.html` | como en la 26 | 307 | 3,4 |
+| La Oliva: Corralejo | `corralejo.html` | como en la 26 | 31 | 3,2 |
+| Puerto del Rosario centro | `puertorosario.html` | como en la 26 | 186 | 10,9 |
+| Yaiza: Playa Blanca | `playablanca.html` | como en la 26 | 421 | 4,0 |
+| Arrecife centro | `arrecife.html` | como en la 26 | 277 | 8,7 |
+| Teguise: Costa Teguise | `costateguise.html` | como en la 26 | 876 | 3,7 |
 
 ## Dónde hace falta sombra primero
 `sombra/index.html`: diez tramos de calle por zona, según los trayectos a pie al centro de salud, al colegio y, en Tenerife, a guagua y tranvía. En cada tramo se prueban árboles, toldos, pérgolas o pavimento claro y se ve cuánto baja el calor. El mapa tiene un control de hora, de 8 a 20 h. Son treinta y seis zonas: Bajamar, San Isidro y Buenavista de Arriba no están, porque casi nadie llega a pie al centro de salud.
 
-## Qué cambia respecto a la 25
+## Qué cambia respecto a la 26
+Solo cambian diez zonas, las que tienen los puntos LiDAR originales (PNOA, tercera cobertura, vuelo de noviembre y diciembre de 2023): Valverde, Los Llanos de Aridane, Santa Cruz de La Palma, San Pedro, Buenavista de Arriba, Bajamar, San Isidro, San Sebastián de La Gomera, Los Cristianos e Icod de los Vinos. Las otras 29 son las de la 26.
+- Añadido lo que los puntos clasifican como edificio y no estaba dibujado: 1.516 cuerpos (137.108 m²) y 316 edificios ensanchados (8.870 m²). Se miraron uno a uno 2.040 sitios; los que eran cultivo, plaza, muro o vehículo no se dibujan.
+- Quitadas 197 franjas de la versión 26 que los puntos dan como suelo o vegetación (3.118 m²), y corregida la altura de 267, que eran más bajas.
+- Quitados 67 cuerpos que no son edificio: pistas, plazas, piscinas y aparcamientos (9.423 m²). Salen de mirar 1.378 dudosos; casi todos eran edificios. También 11 repetidos.
+- Sombra, calor y rutas de esas diez zonas, calculados otra vez. El método no cambia.
+
+## Lo que sigue faltando
+- En esas diez zonas, alrededor del 1,0 % de lo construido (entre el 0,7 y el 1,4 %, con un 95 % de confianza): 120 cuadros nuevos de 40 m al azar, mirados con la foto y el LiDAR a la vez. Es una estimación a ojo y puede quedarse corta: en la versión 26, una mirada igual dio un 1,3 % y los puntos encontraron bastante más.
+- Lo añadido ahora era entre el 3,4 % (sin los bordes) y el 5,8 % (con ellos) de lo construido en las diez zonas. El 5,4 % que daba la versión 26 para las 39 era, por tanto, una cifra razonable.
+- En las otras 29 zonas no hay puntos originales y no se ha corregido nada: es probable que falte una proporción parecida, y que sobre alrededor de una de cada diez franjas.
+- Lo que se sabe de lo añadido: de 120 al azar, 5 eran falsos y se han quitado, y 6 quedan en duda.
+- Hay patios con techo ligero, toldos fijos y depósitos dibujados como edificio, porque los puntos los dan como tal.
+
+## Comprobado en la 27
+- Las diez zonas corregidas abren sin errores en Chrome, y también el índice (en ordenador y en móvil) y el salto de una zona a otra. Las otras 29 llevan los datos de la 26, con el número de versión nuevo.
+- 150 trayectos al azar en cada una de las diez zonas: todos encuentran camino, salvo 16 en Buenavista, igual que en la 26. Once rozan un edificio entre 8 y 10 m (siete en un mismo punto de Icod). Ninguno tiene un escalón brusco.
+- Una ruta completa en cada una de las diez zonas en el navegador, con horas de salida y recorrido, sin errores.
+- Frente a la versión 26, el calor medio de la calle a las 14 h cambia 0,02 °C como mucho y la sombra, 0,31 puntos como mucho (las dos, en Los Cristianos).
+- Los colores y ventanas de muchas fachadas de esas diez zonas cambian respecto a la 26: son genéricos y se sortean al construir cada zona.
+- «Sombra primero»: las 36 zonas y las 13 horas se abren sin errores.
+
+## Qué cambió en la 26 respecto a la 25
 - Dibujadas 12.855 franjas y anexos que faltaban junto a edificios ya dibujados, en las 39 zonas (283.236 m²). Las que tienen la misma altura que el edificio lo ensanchan o cierran un patio que está cubierto; 1.313 tienen otra altura y son cuerpos aparte.
 - Sombra, calor y rutas de las 39 zonas, calculados otra vez. El método no cambia.
 
-## Lo que sigue faltando
+## Lo que faltaba en la 26
 - Alrededor del 5,4 % de la superficie construida (entre el 4,8 y el 6,0 %, con un 95 % de confianza): 240 cuadros de 40 m al azar en las 39 zonas, mirados enteros sobre la foto. En esos mismos cuadros, sin las franjas nuevas, sería el 6,7 % (entre el 6,0 y el 7,4 %).
 - Las cifras de las versiones 24 y 25 (del 7,6 al 11 %) salen de otros sorteos y de otra mirada: no hay que restarlas de esta.
 - Superficie estimada a ojo, en una sola revisión. Parte de la diferencia es de la foto, que inclina los tejados altos.
@@ -263,10 +285,13 @@ Hay un archivo por zona. Cada uno funciona solo. Para saltar de una zona a otra 
 - La portada, el filtro por isla, el selector y el salto desde un archivo de la versión 16 a una zona nueva. Probado solo en Chrome.
 
 ## Tablas
-Carpeta tablas/: zonas (CAN_pasea_tu_clima_39zonas_v26_20270102) edificios corregidos (CAN_pasea_edificios_corregidos_39zonas_v6_20270101) e iglesias (CAN_pasea_iglesias_v2_20270101), en xlsx, csv, parquet y gpkg. Las de la versión 17 quedan superadas.
+Carpeta tablas/: zonas (CAN_pasea_tu_clima_39zonas_v27_20270102) edificios corregidos (CAN_pasea_edificios_corregidos_39zonas_v6_20270101) e iglesias (CAN_pasea_iglesias_v2_20270101), en xlsx, csv, parquet y gpkg. Las de la versión 17 quedan superadas.
 
 ## Rehacer la corrección de edificios
 `codigo/correccion_edificios/`: `busca.py` y `filtra.py` (candidatos), `decide.py` y `segunda.py` (lo decidido a ojo), `corrige.py` (aplica), `tercera.py`, `cuarta.py` y `quinta.py` (correcciones de la 20), `escal.py` (escalinata), `rehace.sh` (cada zona), `audita.py` y `muestra.py` (comprobación); de la 21, `falta21.py`, `clas21.py`, `etq.py` y `sexta.py` (lo que faltaba), `queda2.py` (lo que queda), `rehace21.sh`, `tabla21.py`. Necesita los contornos del Catastro, que están en el corpus.
+
+## Rehacer lo de la versión 27
+`codigo/correccion_edificios/`: `ma27.py` (sitios que ven los puntos), `no27.txt` y `quita27.txt` (descartados y quitados a ojo), `diez27.py` (dibujo), `n41.py` y `mide41.py` (lo que falta), `una27.sh`, `entrega27.sh`.
 
 ## Rehacer lo de la versión 26
 `codigo/correccion_edificios/`: `fs26.py` (candidatas), `rasg26.py`, `cla26c.py` (regla), `diez26.py` (dibujo), `ve28.py` (mirarlas), `no26.txt` (quitadas a ojo), `n39.py`, `mide39.py` (lo que falta), `una26.sh`, `entrega26.sh`.
